@@ -1,0 +1,310 @@
+{
+  "Button": {
+    "size?": "\"sm\" | \"md\" | \"lg\"",
+    "variant?": "\"glass\" | \"primary\" | \"danger\" | \"ghost\"",
+    "loading?": "boolean",
+    "onClick?": "MouseEventHandler<HTMLButtonElement>"
+  },
+  "Switch": {
+    "checked?": "boolean",
+    "defaultChecked?": "boolean",
+    "onCheckedChange?": "((checked: boolean) => void)",
+    "size?": "\"sm\" | \"md\" | \"lg\""
+  },
+  "Slider": {
+    "value?": "number",
+    "defaultValue?": "number",
+    "onValueChange?": "((n: number) => void)",
+    "min?": "number",
+    "max?": "number",
+    "step?": "string | number"
+  },
+  "SearchInput": {
+    "placeholder?": "string",
+    "leading?": "ReactNode",
+    "onValueChange?": "((text: string) => void)"
+  },
+  "Dock": {
+    "items": "Choice[]",
+    "value?": "string",
+    "onValueChange?": "((value: string) => void)"
+  },
+  "SegmentedControl": {
+    "items": "Choice[]",
+    "defaultValue?": "string",
+    "value?": "string",
+    "onValueChange?": "((value: string) => void)"
+  },
+  "IconButton": {
+    "aria-label": "string",
+    "variant?": "\"glass\" | \"primary\" | \"danger\" | \"ghost\"",
+    "size?": "\"sm\" | \"md\" | \"lg\"",
+    "onClick?": "MouseEventHandler<HTMLButtonElement>"
+  },
+  "ButtonGroup": {
+    "aria-label?": "string",
+    "children?": "ReactNode"
+  },
+  "Checkbox": {
+    "checked?": "boolean",
+    "defaultChecked?": "boolean",
+    "onCheckedChange?": "((checked: boolean) => void)",
+    "size?": "\"sm\" | \"md\" | \"lg\""
+  },
+  "RadioGroup": {
+    "items": "Choice[]",
+    "name?": "string",
+    "value?": "string",
+    "onValueChange?": "((value: string) => void)"
+  },
+  "Toggle": {
+    "pressed?": "boolean",
+    "defaultPressed?": "boolean",
+    "onPressedChange?": "((pressed: boolean) => void)"
+  },
+  "ToggleGroup": {
+    "items": "Choice[]",
+    "value?": "string[]",
+    "defaultValue?": "string[]",
+    "onValueChange?": "((items: string[]) => void)"
+  },
+  "Rating": {
+    "max?": "number",
+    "value?": "number",
+    "icon?": "ReactNode",
+    "onValueChange?": "((rating: number) => void)"
+  },
+  "Input": {
+    "leading?": "ReactNode",
+    "trailing?": "ReactNode",
+    "value?": "string | number | readonly string[]",
+    "onValueChange?": "((text: string) => void)"
+  },
+  "Textarea": {
+    "rows?": "number",
+    "placeholder?": "string",
+    "onChange?": "ChangeEventHandler<HTMLTextAreaElement, HTMLTextAreaElement>"
+  },
+  "Field": {
+    "label": "ReactNode",
+    "hint?": "ReactNode",
+    "error?": "ReactNode"
+  },
+  "NumberField": {
+    "value?": "number",
+    "min?": "number",
+    "max?": "number",
+    "step?": "number",
+    "onValueChange?": "((n: number) => void)"
+  },
+  "RangeSlider": {
+    "value?": "[number, number]",
+    "min?": "number",
+    "max?": "number",
+    "labels?": "[string, string]",
+    "onValueChange?": "((next: [number, number]) => void)"
+  },
+  "PasswordInput": {
+    "showLabel?": "string",
+    "hideLabel?": "string",
+    "onValueChange?": "((text: string) => void)"
+  },
+  "PinInput": {
+    "length?": "number",
+    "value?": "string",
+    "onValueChange?": "((v: string) => void)"
+  },
+  "ColorPicker": {
+    "value?": "string",
+    "defaultValue?": "string",
+    "swatches?": "readonly string[]",
+    "name?": "string",
+    "disabled?": "boolean",
+    "onValueChange?": "((text: string) => void)"
+  },
+  "DatePicker": {
+    "value?": "string | number | readonly string[]",
+    "defaultValue?": "string | number | readonly string[]",
+    "min?": "string | number",
+    "max?": "string | number",
+    "step?": "string | number",
+    "required?": "boolean",
+    "lang?": "string",
+    "onValueChange?": "((text: string) => void)"
+  },
+  "Select": {
+    "children?": "ReactNode",
+    "name?": "string",
+    "value?": "string | number | readonly string[]",
+    "defaultValue?": "string | number | readonly string[]",
+    "disabled?": "boolean",
+    "required?": "boolean",
+    "onValueChange?": "((value: string) => void)"
+  },
+  "Combobox": {
+    "options": "readonly string[]",
+    "placeholder?": "string",
+    "toggleLabel?": "string",
+    "value?": "string | number | readonly string[]",
+    "defaultValue?": "string | number | readonly string[]",
+    "onValueChange?": "((text: string) => void)"
+  },
+  "Tabs": {
+    "items": "(Choice & { content: ReactNode; })[]",
+    "value?": "string",
+    "defaultValue?": "string",
+    "onValueChange?": "((value: string) => void)"
+  },
+  "Breadcrumb": {
+    "items": "{ label: ReactNode; href?: string | undefined; }[]"
+  },
+  "Pagination": {
+    "page?": "number",
+    "defaultPage?": "number",
+    "count": "number",
+    "onPageChange?": "((n: number) => void)"
+  },
+  "Steps": {
+    "items": "ReactNode[]",
+    "current": "number"
+  },
+  "DropdownMenu": {
+    "trigger?": "ReactNode",
+    "items": "Action[]",
+    "align?": "\"center\" | \"start\" | \"end\"",
+    "onOpenChange?": "((open: boolean) => void)"
+  },
+  "Dialog": {
+    "trigger?": "ReactNode",
+    "title": "ReactNode",
+    "description?": "ReactNode",
+    "open?": "boolean",
+    "onOpenChange?": "((open: boolean) => void)"
+  },
+  "Popover": {
+    "trigger?": "ReactNode",
+    "align?": "\"center\" | \"start\" | \"end\"",
+    "open?": "boolean",
+    "onOpenChange?": "((open: boolean) => void)"
+  },
+  "Sheet": {
+    "side?": "\"center\" | \"left\" | \"right\" | \"bottom\"",
+    "trigger?": "ReactNode",
+    "title": "ReactNode",
+    "open?": "boolean",
+    "onOpenChange?": "((open: boolean) => void)"
+  },
+  "Drawer": {
+    "trigger?": "ReactNode",
+    "title": "ReactNode",
+    "open?": "boolean",
+    "onOpenChange?": "((open: boolean) => void)"
+  },
+  "Tooltip": {
+    "content": "ReactNode",
+    "children?": "ReactNode"
+  },
+  "Toast": {
+    "open?": "boolean",
+    "duration?": "number",
+    "onOpenChange?": "((open: boolean) => void)"
+  },
+  "Command": {
+    "trigger?": "ReactNode",
+    "title": "ReactNode",
+    "items": "Action[]",
+    "placeholder?": "string",
+    "empty?": "ReactNode"
+  },
+  "Glass": {
+    "radius?": "string | number",
+    "blur?": "number",
+    "tint?": "number",
+    "refraction?": "number",
+    "highlight?": "boolean"
+  },
+  "Card": {
+    "title?": "ReactNode",
+    "footer?": "ReactNode",
+    "radius?": "string | number"
+  },
+  "Avatar": {
+    "src?": "string",
+    "alt": "string",
+    "size?": "number",
+    "fallback?": "ReactNode"
+  },
+  "AvatarGroup": {
+    "limit?": "number",
+    "children?": "ReactNode"
+  },
+  "Badge": {
+    "tone?": "\"glass\" | \"positive\" | \"negative\" | \"accent\"",
+    "children?": "ReactNode"
+  },
+  "Chip": {
+    "onRemove?": "(() => void)",
+    "removeLabel?": "string"
+  },
+  "Kbd": {
+    "children?": "ReactNode"
+  },
+  "Progress": {
+    "value": "number",
+    "max?": "number"
+  },
+  "ProgressRing": {
+    "value": "number",
+    "max?": "number",
+    "children?": "ReactNode"
+  },
+  "Spinner": {
+    "aria-label?": "string",
+    "style?": "CSSProperties"
+  },
+  "Skeleton": {
+    "style?": "CSSProperties",
+    "className?": "string"
+  },
+  "Separator": {
+    "vertical?": "boolean"
+  },
+  "Carousel": {
+    "index?": "number",
+    "defaultIndex?": "number",
+    "onIndexChange?": "((i: number) => void)"
+  },
+  "Table": {
+    "children?": "ReactNode",
+    "aria-label?": "string"
+  },
+  "Collapsible": {
+    "title": "ReactNode",
+    "open?": "boolean",
+    "onToggle?": "ToggleEventHandler<HTMLDetailsElement>"
+  },
+  "Accordion": {
+    "items": "{ title: ReactNode; content: ReactNode; }[]",
+    "multiple?": "boolean",
+    "defaultValue?": "number"
+  },
+  "ScrollArea": {
+    "style?": "CSSProperties",
+    "tabIndex?": "number",
+    "onScroll?": "UIEventHandler<HTMLDivElement>",
+    "radius?": "string | number"
+  },
+  "Alert": {
+    "title?": "ReactNode",
+    "children?": "ReactNode"
+  },
+  "Empty": {
+    "icon?": "ReactNode",
+    "title": "ReactNode",
+    "children?": "ReactNode"
+  },
+  "AspectRatio": {
+    "ratio?": "number",
+    "style?": "CSSProperties"
+  }
+}

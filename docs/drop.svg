@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 44">
+  <defs>
+    <linearGradient id="edge" x2=".5" y2="1">
+      <stop stop-color="#fff"/><stop offset=".52" stop-color="#d7f3ff"/><stop offset=".79" stop-color="#fff"/><stop offset="1" stop-color="#d3e8ff"/>
+    </linearGradient>
+    <radialGradient id="water" cx=".72" cy=".68" r=".72">
+      <stop stop-color="#fff" stop-opacity=".16"/><stop offset=".54" stop-color="#9fe5ff" stop-opacity=".35"/><stop offset=".88" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#eefaff" stop-opacity=".6"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#fff" stop-opacity=".52"/></linearGradient>
+  </defs>
+  <path d="M18.4 3 Q20 1 21.6 3C27 10 36 18 36 26a16 16 0 1 1-32 0C4 18 13 10 18.4 3Z" stroke="url(#edge)" stroke-width="1.6" fill="url(#water)"/>
+  <path d="M5 24C12 32 26 31 32 15Q41 31 26 39C16 44 3 35 5 24Z" fill="url(#wave)"/>
+  <path d="M9 21Q11 15 19 8Q11 21 12 24Q8 26 9 21Z" fill="#fff"/>
+  <path d="M10 31Q20 37 31 27Q23 42 10 31Z" fill="#80caff" opacity=".7"/>
+</svg>

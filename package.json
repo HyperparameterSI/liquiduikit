@@ -1,0 +1,54 @@
+{
+  "name": "@liquiduikit/react",
+  "version": "0.1.0",
+  "description": "Liquid glass controls for React, with native form semantics and optional optical refraction.",
+  "license": "MIT",
+  "repository": "github:HyperparameterSI/liquiduikit",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "pnpm archive && vite",
+    "build:lib": "tsc -p tsconfig.lib.json && node scripts/css.mjs",
+    "build": "pnpm archive && pnpm typecheck && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "prepack": "pnpm build:lib",
+    "test": "pnpm build && node --test tests/*.test.mjs && playwright test",
+    "format": "prettier --write src docs/*.{ts,tsx,css} tests scripts examples/next/app",
+    "archive": "pnpm build:lib && node scripts/api.mjs && node scripts/archive.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0 <20",
+    "react-dom": ">=18.2.0 <20"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@playwright/test": "^1.61.0",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "lucide-react": "^0.577.0",
+    "prettier": "^3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "^6",
+    "vite": "^8"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

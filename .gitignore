@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.pnpm-store/
+site-dist/
+test-results/
+playwright-report/
+*.tgz
+*.tsbuildinfo
+.DS_Store
+.next/
+
+!/docs/
+!/docs/**

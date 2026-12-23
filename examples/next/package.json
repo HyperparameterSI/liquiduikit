@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {"build":"next build --webpack","dev":"next dev --webpack"},
+  "dependencies": {
+    "@liquiduikit/react":"file:../../public/liquiduikit-react-0.1.0.tgz",
+    "next":"^16.1.7",
+    "react":"^19.2.0",
+    "react-dom":"^19.2.0"
+  }
+}
