@@ -1,6 +1,6 @@
 # Liquid UI
 
-面向 React 18.2 和 19 的液态玻璃控件。63 个组件、一个共享的 GlassProvider 和可独立使用的 Lens。TypeScript、ESM 和一份 CSS。运行时只需要 React 与 React DOM。
+面向 React 18.2 和 19 的液态玻璃控件。65 个组件、一个共享的 GlassProvider 和可独立使用的 Lens。TypeScript、ESM 和一份 CSS。运行时只需要 React 与 React DOM。
 
 ## 预览和安装
 
@@ -86,6 +86,30 @@ export function Visits() {
 - AreaChart、LineChart、BarChart 和 RadarChart 接受 labels 与 series。每组传入 label、与横轴逐项对应的 values 和可选的 color。每个标签都应有有效的数值，缺项按 0 绘制。面积和折线可设置 curve 为 smooth、linear 或 step。柱状图用 stacked 开启正负分开堆叠。雷达图至少需要三个维度，max 指定上限。
 - PieChart 与 RadialChart 使用 data，每项含 label、非负 value 和可选的 color。内径比例 innerRadius 设为 0 可显示实心饼图。径向图按共同目标 max 计算进度，默认值为 100。
 - 点按或悬停查看数值，聚焦后可用方向键、Home、End 和 Escape 操作。点击系列图例切换显示。通过 formatValue 自定义读数，height 调整绘图区高度，emptyText 指定空状态。可在图表上设置 --lg-chart-1 至 --lg-chart-6 配色。
+
+## 音视频播放
+
+在 [音视频展示页](https://liquiduikit.com/kit#media) 切换通透和轻磨砂，或点文件夹试播本地文件。
+
+```tsx
+import { AudioPlayer, VideoPlayer } from "@liquiduikit/react"
+import "@liquiduikit/react/styles.css"
+
+export function Players() {
+  return (
+    <>
+      <VideoPlayer lang="zh-CN" title="日落" src="/film.mp4" poster="/sunset.webp">
+        <track kind="captions" src="/film.vtt" srcLang="zh" label="中文" />
+      </VideoPlayer>
+      <AudioPlayer lang="zh-CN" title="余晖" artist="演奏者" src="/track.m4a" cover="/cover.webp" finish="frosted" />
+    </>
+  )
+}
+```
+
+- 将示例路径换成项目里的媒体资源。两个组件默认只预载元数据，支持原生媒体事件。ref 分别指向 HTMLVideoElement 和 HTMLAudioElement，className 和 style 用于播放器外框。
+- 视频默认行内播放，支持 WebVTT 字幕和浏览器提供的全屏模式。音频可选传入等间隔、归一化到 0 到 1 的振幅数组 waveform，省略时显示普通进度条。
+- 拖动进度条或聚焦后按左右方向键，每次跳转 5 秒。音频另有前后跳转 10 秒和单曲循环。实际解码、自动播放、音量调整和全屏能力取决于浏览器与设备。
 
 ## 轻磨砂主题
 

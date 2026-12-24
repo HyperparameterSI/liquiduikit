@@ -1114,7 +1114,18 @@ body:has(.kit dialog[open]) {
     padding-top: 19px;
   }
 }
-@media (max-width: 820px) {
+@media (min-width: 881px) and (max-width: 1360px) {
+  .kit-top nav {
+    position: relative;
+    left: auto;
+    translate: none;
+    margin-inline: auto;
+  }
+  .kit-top .kit-tools {
+    margin-left: 0;
+  }
+}
+@media (max-width: 880px) {
   .kit-top nav {
     display: none;
   }
@@ -1652,5 +1663,52 @@ body:has(.kit dialog[open]) {
   }
   .kit-analytics .lg-metric-data svg {
     max-width: 132px;
+  }
+}
+
+.kit-media {
+  display: grid;
+  gap: clamp(18px, 2vw, 32px);
+  grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
+}
+.kit-media article {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.kit-media .kit-caption {
+  padding: 0 4px 12px 6px;
+  gap: 4px;
+}
+.kit-media .kit-caption a {
+  margin-right: auto;
+  gap: 6px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+}
+.kit-media .lg-media {
+  flex: auto;
+}
+.kit .lg-audio > .lg-lens:not(.lg-frosted) {
+  --lg-fill: var(--deep);
+}
+.kit-scene:has(> .lg-media) {
+  aspect-ratio: auto;
+  padding-block: 20px;
+  height: auto;
+}
+.kit-scene > .lg-audio {
+  max-width: min(410px, calc(100% - 26px));
+}
+.kit-scene > .lg-video {
+  max-width: min(760px, calc(100% - 26px));
+}
+@media (max-width: 1060px) and (min-width: 961px), (max-width: 790px) {
+  .kit-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kit-media .lg-audio {
+    padding: 22px;
   }
 }

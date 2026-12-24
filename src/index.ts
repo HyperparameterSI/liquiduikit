@@ -103,3 +103,5 @@ export {
   type RadialChartProps,
   type MetricCardProps,
 } from "./charts.js"
+
+export { AudioPlayer, VideoPlayer, type AudioPlayerProps, type VideoPlayerProps } from "./media.js"

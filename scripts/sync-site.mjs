@@ -11,6 +11,7 @@ if (!process.argv.includes("--docs-only")) {
   await copyFile("public/" + archive, join(site, "public", archive))
 }
 await copyFile("public/liquid-ui-kit-skill.zip", join(site, "public/liquid-ui-kit-skill.zip"))
+await cp("public/media", join(site, "public/media"), { recursive: true })
 await cp("docs/art", join(output, "art"), { recursive: true })
 for (const file of [
   "drop.svg",

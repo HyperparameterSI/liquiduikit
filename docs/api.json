@@ -375,5 +375,32 @@
     "showLegend?": "boolean",
     "formatValue?": "((value: number) => string)",
     "finish?": "\"clear\" | \"frosted\""
+  },
+  "VideoPlayer": {
+    "src": "string",
+    "title?": "string",
+    "poster?": "string",
+    "playsInline?": "boolean",
+    "autoPlay?": "boolean",
+    "muted?": "boolean",
+    "loop?": "boolean",
+    "preload?": "string",
+    "onTimeUpdate?": "ReactEventHandler<HTMLVideoElement>",
+    "onEnded?": "ReactEventHandler<HTMLVideoElement>",
+    "finish?": "\"clear\" | \"frosted\""
+  },
+  "AudioPlayer": {
+    "src": "string",
+    "title?": "string",
+    "artist?": "string",
+    "cover?": "string",
+    "waveform?": "readonly number[]",
+    "autoPlay?": "boolean",
+    "muted?": "boolean",
+    "loop?": "boolean",
+    "preload?": "string",
+    "onTimeUpdate?": "ReactEventHandler<HTMLAudioElement>",
+    "onEnded?": "ReactEventHandler<HTMLAudioElement>",
+    "finish?": "\"clear\" | \"frosted\""
   }
 }

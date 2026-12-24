@@ -440,6 +440,20 @@ const entries: [DemoName, icons.LucideIcon, string, string, string][] = [
     "Track progress against a shared goal using concentric rings.",
     "title · data · max · height · showLegend · formatValue · finish",
   ],
+  [
+    "VideoPlayer",
+    icons.Clapperboard,
+    "视频播放器",
+    "Play inline with a floating control bar, a caption track, speed selection and fullscreen playback.",
+    "src · title · poster · playsInline · autoPlay · muted · loop · preload · onTimeUpdate · onEnded · finish",
+  ],
+  [
+    "AudioPlayer",
+    icons.AudioLines,
+    "音频播放器",
+    "Pair cover art with a seekable waveform, ten-second skips, playback speed and repeat.",
+    "src · title · artist · cover · waveform · autoPlay · muted · loop · preload · onTimeUpdate · onEnded · finish",
+  ],
 ]
 
 function snippet(name: string) {
@@ -485,3 +499,4 @@ export const catalog = entries.map(([name, Icon, zh, description], i) => ({
 export type Entry = (typeof catalog)[number]
 
 export const charts = catalog.filter(({ name }) => name.endsWith("Chart") || name === "MetricCard")
+export const players = catalog.filter(({ name }) => name.endsWith("Player"))

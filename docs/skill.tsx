@@ -23,6 +23,14 @@ unzip -n ${bundle} -d ${folder}`
 }
 
 const tasks: Partial<Record<Entry["name"], [string, string]>> = {
+  VideoPlayer: [
+    "Play a local video inline with a poster, English captions and glass playback controls. Use my media URLs.",
+    "用我提供的视频地址、封面和英文字幕做一个行内播放器，使用玻璃控制栏。",
+  ],
+  AudioPlayer: [
+    "Play an audio track with cover art, an artist, a seek bar and repeat. Use my waveform data if available.",
+    "用我提供的音频、封面和作者信息做一张播放卡片，支持定位与循环。如果有波形数据就用波形进度条。",
+  ],
   MetricCard: [
     "Show weekly visitors with a percentage change and a sparkline.",
     "展示本周访客数、环比变化和迷你趋势线。",

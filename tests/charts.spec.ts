@@ -66,8 +66,8 @@ test.describe("touch charts", () => {
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
     await page.getByRole("button", { name: "Menu", exact: true }).click()
-    await page.getByRole("link", { name: "全部组件 63", exact: true }).click()
-    await expect(page.locator(".kit-grid article")).toHaveCount(63)
+    await page.getByRole("link", { name: "全部组件 65", exact: true }).click()
+    await expect(page.locator(".kit-grid article")).toHaveCount(65)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   })
 })

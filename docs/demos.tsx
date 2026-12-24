@@ -27,6 +27,8 @@ import {
   ChevronDown,
 } from "lucide-react"
 import {
+  AudioPlayer,
+  VideoPlayer,
   AreaChart,
   BarChart,
   LineChart,
@@ -730,6 +732,39 @@ export function RadialChartDemo({ zh = false }: { zh?: boolean } = {}) {
         { label: zh ? "活动" : "Move", value: 88 },
         { label: zh ? "锻炼" : "Train", value: 72 },
         { label: zh ? "站立" : "Stand", value: 54 },
+      ]}
+    />
+  )
+}
+
+export function VideoPlayerDemo({ zh = false }: { zh?: boolean } = {}) {
+  return (
+    <VideoPlayer
+      src="/media/postcards.mp4"
+      poster="/media/poster.webp"
+      title={zh ? "寄一张晚霞" : "Postcards at Dusk"}
+      lang={zh ? "zh-CN" : "en"}
+    >
+      <track kind="captions" src="/media/postcards.vtt" srcLang="en" label="English" />
+    </VideoPlayer>
+  )
+}
+
+export function AudioPlayerDemo({ zh = false }: { zh?: boolean } = {}) {
+  return (
+    <AudioPlayer
+      src="/media/afterglow.m4a"
+      cover="/media/cover.webp"
+      title="Afterglow"
+      artist={zh ? "Liquid UI Kit · 轻磨砂原声" : "Liquid UI Kit · Frosted OST"}
+      lang={zh ? "zh-CN" : "en"}
+      waveform={[
+        0.0, 0.03, 0.18, 0.07, 0.05, 0.13, 0.13, 0.06, 0.05, 0.09, 0.09, 0.06, 0.07, 0.13, 0.08,
+        0.05, 0.09, 0.62, 0.61, 0.81, 0.79, 0.88, 0.66, 0.68, 0.75, 0.87, 0.6, 0.55, 0.59, 0.83,
+        0.83, 0.49, 0.75, 0.73, 0.66, 0.37, 0.67, 0.94, 0.83, 0.34, 0.84, 0.91, 0.69, 0.36, 0.5,
+        0.85, 0.8, 0.42, 0.69, 0.79, 0.52, 0.54, 0.95, 1.0, 0.7, 0.54, 0.76, 0.76, 0.8, 0.78, 0.32,
+        0.57, 0.82, 0.56, 0.32, 0.64, 0.89, 0.63, 0.33, 0.72, 0.84, 0.52, 0.31, 0.22, 0.73, 0.47,
+        0.21, 0.12, 0.06, 0.01, 0.0, 0.01, 0.18, 0.03, 0.0, 0.0, 0.0, 0.0,
       ]}
     />
   )

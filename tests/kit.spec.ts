@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
     if (e.type() === "error") failures.push(e.text())
   })
   await page.goto("/")
-  await expect(page.locator("article")).toHaveCount(63)
+  await expect(page.locator("article")).toHaveCount(65)
   expect(failures).toEqual([])
 })
 

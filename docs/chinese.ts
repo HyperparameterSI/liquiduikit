@@ -1,6 +1,8 @@
 import type { Entry } from "./catalog"
 
 export const chinese: Record<Entry["name"], string> = {
+  VideoPlayer: "可自动收起的玻璃控制栏，支持拖动进度、调节音量和倍速、显示字幕和全屏播放。",
+  AudioPlayer: "带封面、曲名和作者的音频卡片。支持波形定位、前后跳转 10 秒、调速与单曲循环。",
   MetricCard: "将当前值、百分比变化与迷你趋势线放在同一张玻璃卡片内。",
   AreaChart: "用渐变填充表现趋势。点图例可以隐藏一组数据，再点一次恢复。",
   BarChart: "并排对比多组数据，或开启 stacked 堆叠显示。正值与负值分别累加。",

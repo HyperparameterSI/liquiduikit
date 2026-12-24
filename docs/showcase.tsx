@@ -6,6 +6,8 @@ import {
   BookOpen,
   Check,
   ChartSpline,
+  CirclePlay,
+  FolderOpen,
   ChevronDown,
   ChevronRight,
   CodeXml,
@@ -30,8 +32,18 @@ import {
   CircleSlash,
   X,
 } from "lucide-react"
-import { Button, Glass, GlassProvider, Lens, SearchInput, Select, Slider } from "../src/index.js"
-import { charts, catalog, scenes, sceneNames, type Entry, type Scene } from "./catalog"
+import {
+  AudioPlayer,
+  VideoPlayer,
+  Button,
+  Glass,
+  GlassProvider,
+  Lens,
+  SearchInput,
+  Select,
+  Slider,
+} from "../src/index.js"
+import { charts, players, catalog, scenes, sceneNames, type Entry, type Scene } from "./catalog"
 import drop from "./drop.svg"
 import "../src/styles.css"
 import "./showcase.css"
@@ -240,14 +252,98 @@ function ScenePicker({
   )
 }
 
-function Sample({ item, scene, clear }: { item: Entry; scene?: Scene; clear?: boolean }) {
+function MediaDemo({
+  item,
+  zh,
+  t,
+  show,
+}: {
+  item: Entry
+  zh: boolean
+  t: T
+  show: (item: Entry) => void
+}) {
+  const [file, setFile] = useState<{ src: string; title: string }>()
+  const input = useRef<HTMLInputElement>(null)
+  useEffect(
+    () => () => {
+      if (file) URL.revokeObjectURL(file.src)
+    },
+    [file],
+  )
+  const video = item.id === "video-player"
+  const Player = video ? VideoPlayer : AudioPlayer
+  const open = t("Try a local file", "选择本地文件")
+  const reset = t("Restore sample", "恢复示例")
+  const Example = item.Demo
+  return (
+    <article>
+      <div className="kit-caption">
+        <a href={"#" + item.id}>
+          {zh ? item.zh : item.title}
+          <ArrowUpRight size={15} />
+        </a>
+        <input
+          hidden
+          type="file"
+          ref={input}
+          accept={video ? "video/*" : "audio/*"}
+          onChange={(e) => {
+            const next = e.target.files?.[0]
+            if (next) setFile({ src: URL.createObjectURL(next), title: next.name })
+            e.target.value = ""
+          }}
+        />
+        <button
+          className="kit-action"
+          title={open}
+          aria-label={open}
+          onClick={() => input.current?.click()}
+        >
+          <FolderOpen />
+        </button>
+        {file && (
+          <button
+            className="kit-action"
+            title={reset}
+            aria-label={reset}
+            onClick={() => setFile(undefined)}
+          >
+            <RotateCcw />
+          </button>
+        )}
+        <button
+          className="kit-action"
+          title={t("Example code", "示例代码")}
+          aria-label={t("View code for ", "查看代码 ") + item.title}
+          onClick={() => show({ ...item, source: item.source.replace("zh = false", "zh = " + zh) })}
+        >
+          <CodeXml />
+        </button>
+      </div>
+      {file ? <Player {...file} lang={zh ? "zh-CN" : "en"} /> : <Example zh={zh} />}
+    </article>
+  )
+}
+
+function Sample({
+  item,
+  scene,
+  clear,
+  zh,
+}: {
+  item: Entry
+  scene?: Scene
+  clear?: boolean
+  zh?: boolean
+}) {
   return (
     <div
       className="kit-scene"
       data-demo={item.id}
       style={clear ? undefined : { backgroundImage: "url(" + scenes[scene ?? item.scene] + ")" }}
     >
-      <item.Demo />
+      <item.Demo zh={players.includes(item) ? zh : undefined} />
     </div>
   )
 }
@@ -556,7 +652,9 @@ function ShowcaseContent({
   const playground = page.startsWith("playground")
   const chartPage = page === "charts"
   const chartItem = item && charts.includes(item)
-  const gallery = !item && !guide && !playground && !chartPage
+  const mediaPage = page === "media"
+  const mediaItem = item && players.includes(item)
+  const gallery = !item && !guide && !playground && !chartPage && !mediaPage
   const title =
     item?.title ??
     (guide
@@ -565,7 +663,9 @@ function ShowcaseContent({
         ? t("Playground", "调试台")
         : chartPage
           ? t("Charts", "图表")
-          : t("Components", "组件"))
+          : mediaPage
+            ? t("Media", "音视频")
+            : t("Components", "组件"))
   const term = query.toLowerCase().trim()
   const matches = catalog
     .filter((x) => (x.name + x.zh + x.title + x.id).toLowerCase().includes(term))
@@ -574,6 +674,8 @@ function ShowcaseContent({
     matches.unshift({ id: "skill", title: t("AI Skill", "AI 技能"), Icon: Sparkles })
   if (["chart", "charts", "统计", "统计图", "图表"].includes(term))
     matches.unshift({ id: "charts", title: t("Charts", "图表"), Icon: ChartSpline })
+  if (["media", "players", "音视频", "媒体", "播放器"].includes(term))
+    matches.unshift({ id: "media", title: t("Media", "音视频"), Icon: CirclePlay })
   const toggleSearch = (open: boolean) => {
     find(open)
     select(0)
@@ -626,11 +728,17 @@ function ShowcaseContent({
   }, [title, frosted, zh])
   const navLinks = (
     <>
-      <a href="#components" aria-current={gallery || (item && !chartItem) ? "page" : undefined}>
+      <a
+        href="#components"
+        aria-current={gallery || (item && !chartItem && !mediaItem) ? "page" : undefined}
+      >
         {t("Components", "组件")}
       </a>
       <a href="#charts" aria-current={chartPage || chartItem ? "page" : undefined}>
         {t("Charts", "图表")}
+      </a>
+      <a href="#media" aria-current={mediaPage || mediaItem ? "page" : undefined}>
+        {t("Media", "音视频")}
       </a>
       <a href="#playground" aria-current={playground ? "page" : undefined}>
         {t("Playground", "调试台")}
@@ -652,6 +760,13 @@ function ShowcaseContent({
       data-finish={frosted ? "frosted" : "clear"}
       data-dark={dark}
       lang={zh ? "zh-CN" : "en"}
+      onPlayCapture={(e) => {
+        e.currentTarget
+          .querySelectorAll<HTMLMediaElement>(".lg-media video,.lg-media audio")
+          .forEach((node) => {
+            if (node !== e.target && !node.paused) node.pause()
+          })
+      }}
     >
       <div
         className="kit-wallpaper"
@@ -766,6 +881,11 @@ function ShowcaseContent({
             {t("All charts", "全部图表")}
             <span>{charts.length}</span>
           </a>
+          <a href="#media" aria-current={mediaPage ? "page" : undefined}>
+            <CirclePlay />
+            {t("Media players", "音视频播放")}
+            <span>{players.length}</span>
+          </a>
           {catalog.map((x) => (
             <a href={"#" + x.id} key={x.id} aria-current={page === x.id ? "page" : undefined}>
               <x.Icon />
@@ -786,9 +906,16 @@ function ShowcaseContent({
           data-page={gallery ? "gallery" : playground ? "playground" : "reading"}
         >
           {item && (
-            <a className="kit-back" href={chartItem ? "#charts" : "#components"}>
+            <a
+              className="kit-back"
+              href={chartItem ? "#charts" : mediaItem ? "#media" : "#components"}
+            >
               <ArrowLeft size={15} />
-              {chartItem ? t("All charts", "全部图表") : t("All components", "全部组件")}
+              {chartItem
+                ? t("All charts", "全部图表")
+                : mediaItem
+                  ? t("Media players", "音视频播放")
+                  : t("All components", "全部组件")}
             </a>
           )}
           <div className="kit-heading">
@@ -797,8 +924,17 @@ function ShowcaseContent({
                 <h1>{title}</h1>
                 {gallery && <span>{catalog.length}</span>}
                 {chartPage && <span>{charts.length}</span>}
+                {mediaPage && <span>{players.length}</span>}
               </div>
               {gallery && <p>{description}</p>}
+              {mediaPage && (
+                <p>
+                  {t(
+                    "Play the Frosted short and score, or open a local file without uploading it.",
+                    "播放 Frosted 短片与原声，或点文件夹试播自己的文件。文件仅在本机打开。",
+                  )}
+                </p>
+              )}
               {chartPage && (
                 <p>
                   {t(
@@ -867,6 +1003,13 @@ function ShowcaseContent({
               )}
             </div>
           </div>
+          {mediaPage && (
+            <div className="kit-media">
+              {players.map((x) => (
+                <MediaDemo key={x.id} item={x} t={t} zh={zh} show={show} />
+              ))}
+            </div>
+          )}
           {chartPage && (
             <div className="kit-analytics">
               {chartExamples.map(({ item: x, index }) => {
@@ -930,7 +1073,7 @@ function ShowcaseContent({
                       <CodeXml />
                     </button>
                   </div>
-                  <Sample item={x} clear={background !== "mixed"} />
+                  <Sample item={x} zh={zh} clear={background !== "mixed"} />
                 </article>
               ))}
             </div>
@@ -955,7 +1098,7 @@ function ShowcaseContent({
             <div className="kit-detail kit-reading kit-pane">
               <Lens blur={22} refraction={0.6} highlight={false} />
               <p>{t(item.description, item.zh + " · " + chinese[item.name])}</p>
-              <Sample item={item} scene={scene} />
+              <Sample item={item} zh={zh} scene={scene} />
               <div className="kit-row">
                 <h2>{t("Usage", "用法")}</h2>
                 <a className="kit-link" href={"#playground/" + item.id}>
@@ -968,6 +1111,23 @@ function ShowcaseContent({
                 <Sparkles size={16} />
                 {t("Use " + item.title + " with AI Skill", "用 AI 技能接入 " + item.title)}
               </a>
+              {mediaItem && (
+                <p className="kit-chart-hint">
+                  {t(
+                    "Replace the /media/ paths with your assets. The ref points to the native media element. className and style apply to the player frame. ",
+                    "请将 /media/ 路径替换为你的资源地址。ref 指向原生媒体元素，className 和 style 作用于播放器外框。",
+                  )}
+                  {item.id === "audio-player"
+                    ? t(
+                        "Use evenly spaced amplitudes from 0 to 1 for waveform, or omit it to show a standard seek bar.",
+                        "waveform 接收等间隔采样的 0 到 1 之间的振幅。省略后显示普通进度条。",
+                      )
+                    : t(
+                        "Use a WebVTT track for captions. Fullscreen requires browser support.",
+                        "添加 WebVTT 字幕轨后即可切换字幕。全屏功能取决于浏览器支持。",
+                      )}
+                </p>
+              )}
               {chartItem && (
                 <p className="kit-chart-hint">
                   {item.id === "metric-card" ? (
@@ -1025,7 +1185,7 @@ function ShowcaseContent({
       </main>
       {code && (
         <Modal title={code.title} close={() => show(undefined)}>
-          <Sample item={code} scene={scene} />
+          <Sample item={code} zh={zh} scene={scene} />
           <Code t={t}>{sampleCode(code, frosted)}</Code>
           <div className="kit-skill-links">
             <a className="kit-link" href={"#skill/" + code.id} onClick={() => show(undefined)}>

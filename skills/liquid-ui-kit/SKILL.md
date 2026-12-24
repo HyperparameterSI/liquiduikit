@@ -25,6 +25,10 @@ Search [components.md](references/components.md) for the relevant component head
 
 Use MetricCard for a headline, percentage change and optional sparkline. AreaChart, BarChart, LineChart and RadarChart take ordered `labels` and `series` of `{ label, values, color? }`. Align every series to the labels, preserve units and clarify missing measurements before charting them. Use `stacked` only for additive bars and a common `max` for comparable radar profiles. PieChart and RadialChart take nonnegative `data` of `{ label, value, color? }`. Use a pie for shares of one total and radial rings for goals. These components already draw a Glass surface. Check narrow screens, legends and the keyboard readout. No chart dependency is needed.
 
+## Play media
+
+Use VideoPlayer for inline video with an optional poster and WebVTT track. Use AudioPlayer with an optional cover, artist and waveform. Replace the gallery’s /media/ URLs with the app’s assets. Omit waveform unless you have evenly spaced amplitudes normalized to 0–1 for that recording. Both players forward refs and media events to the native element. Apply className and style to the frame. Check playback, seeking, keyboard controls and the local browser’s fullscreen support.
+
 ## Apply and verify the material
 
 Scope `<GlassProvider finish="clear">` or `<GlassProvider finish="frosted">` around related controls, including popup triggers. The provider renders no layout element. Use `Glass` for a custom surface. Button, Glass and ScrollArea also support local finish overrides. Tune blur in CSS pixels (0–60), tint (0–1) and refraction (0–2). Use `refraction={0}` for CSS-only rendering. Check foreground contrast over actual backgrounds and keep the kit's focus and reduced-motion styles.
