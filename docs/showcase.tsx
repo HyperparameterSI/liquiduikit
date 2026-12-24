@@ -535,12 +535,20 @@ export function Showcase(props: ShowcaseProps) {
       history.replaceState(history.state, "", url)
     }
   }
+  return <KitGallery {...props} frosted={frosted} switchFinish={switchFinish} />
+}
+
+type GalleryProps = ShowcaseProps & { frosted: boolean; switchFinish: () => void }
+
+// Routed galleries take their finish from the URL, independent of saved preferences.
+export function KitGallery(props: GalleryProps) {
   return (
-    <GlassProvider finish={frosted ? "frosted" : "clear"}>
-      <ShowcaseContent {...props} frosted={frosted} switchFinish={switchFinish} />
+    <GlassProvider finish={props.frosted ? "frosted" : "clear"}>
+      <ShowcaseContent {...props} />
     </GlassProvider>
   )
 }
+
 function ShowcaseContent({
   initialChinese = false,
   initialFrosted,
@@ -549,7 +557,7 @@ function ShowcaseContent({
   alpine = "/alpine.webp",
   frosted,
   switchFinish,
-}: ShowcaseProps & { frosted: boolean; switchFinish: () => void }) {
+}: GalleryProps) {
   const [page, navigate] = useState("components")
   const [zh, setZh] = useState(initialChinese)
   const [dark, setDark] = useState(false)
@@ -628,10 +636,12 @@ function ShowcaseContent({
     }
   }, [])
   useEffect(() => {
-    document.title = title + " · Liquid UI"
+    document.title = frosted
+      ? title + (zh ? " · 轻磨砂" : " · Frosted") + " · Liquid UI"
+      : title + " · Liquid UI"
     const active = document.querySelector<HTMLElement>(".kit-sidebar [aria-current]")
     if (active) active.scrollIntoView({ block: "nearest" })
-  }, [title])
+  }, [title, frosted, zh])
   const navLinks = (
     <>
       <a href="#components" aria-current={gallery || item ? "page" : undefined}>
@@ -645,10 +655,9 @@ function ShowcaseContent({
       </a>
     </>
   )
-  const description = t(
-    "Interactive liquid glass components for React.",
-    "可交互的 React 液态玻璃组件。",
-  )
+  const description = frosted
+    ? t("Interactive frosted glass components for React.", "可交互的 React 轻磨砂玻璃组件。")
+    : t("Interactive liquid glass components for React.", "可交互的 React 液态玻璃组件。")
   return (
     <div
       className="kit"
@@ -806,7 +815,11 @@ function ShowcaseContent({
                 className="kit-action kit-finish kit-pane"
                 aria-pressed={frosted}
                 onClick={switchFinish}
-                title={t("Frosted glass", "轻磨砂玻璃")}
+                title={
+                  frosted
+                    ? t("Switch to clear glass", "切换到通透玻璃")
+                    : t("Frosted glass", "轻磨砂玻璃")
+                }
               >
                 <Lens blur={16} />
                 <Layers />

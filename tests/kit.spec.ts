@@ -645,6 +645,28 @@ test.describe("mobile glass controls", () => {
   })
 })
 
+test("kit paths pin the finish and keep deep links through navigation", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("kit-finish", "clear"))
+  await page.goto("/kit/frosted?from=share#select")
+  const toggle = page.locator(".kit-finish")
+  await expect(page.locator("h1")).toHaveText("Select")
+  await expect(toggle).toHaveAttribute("aria-pressed", "true")
+  await expect(page).toHaveTitle(/Select · Frosted/)
+  await toggle.click()
+  await expect(page).toHaveURL(/\/kit\?from=share#select$/)
+  await expect(page.locator(".kit")).toHaveAttribute("data-finish", "clear")
+  await page.goBack()
+  await expect(toggle).toHaveAttribute("aria-pressed", "true")
+  await page.reload()
+  await expect(page.locator(".kit-detail .lg-select > .lg-frosted")).toBeVisible()
+  await page.evaluate(() => localStorage.setItem("kit-finish", "frosted"))
+  await page.goto("/kit")
+  await expect(toggle).toHaveAttribute("aria-pressed", "false")
+  await toggle.click()
+  await expect(page).toHaveURL(/\/kit\/frosted$/)
+  await expect(page.locator(".kit-frost-sample")).toBeVisible()
+})
+
 test("frosted material follows the gallery, popups and copied examples independently of dark mode", async ({
   page,
 }) => {
