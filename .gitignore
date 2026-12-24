@@ -11,3 +11,5 @@ playwright-report/
 
 !/docs/
 !/docs/**
+/edition/
+/publish/

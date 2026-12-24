@@ -25,7 +25,11 @@ function measure(view: HTMLElement, rail: HTMLElement) {
   }
 }
 
-function Rail({ axis, refraction }: { axis: Axis; refraction?: number }) {
+function Rail({
+  axis,
+  refraction,
+  finish,
+}: { axis: Axis } & Pick<GlassProps, "refraction" | "finish">) {
   const grab = useRef(0)
   const y = axis === "y"
   const start = y ? "top" : "left"
@@ -61,14 +65,26 @@ function Rail({ axis, refraction }: { axis: Axis; refraction?: number }) {
   return (
     <span className="lg-scroll-rail" data-axis={axis} onPointerDown={down} onPointerMove={move}>
       <span className="lg-scroll-thumb">
-        <Lens highlight={false} refraction={refraction} />
+        <Lens highlight={false} finish={finish} refraction={refraction} />
       </span>
     </span>
   )
 }
 
 export const ScrollArea = forwardRef<HTMLDivElement, GlassProps>(function ScrollArea(
-  { className, children, style, radius, blur, tint, refraction, highlight, tabIndex = 0, ...props },
+  {
+    className,
+    children,
+    style,
+    radius,
+    finish,
+    blur,
+    tint,
+    refraction,
+    highlight,
+    tabIndex = 0,
+    ...props
+  },
   ref,
 ) {
   const viewport = useRef<HTMLDivElement>(null)
@@ -108,6 +124,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, GlassProps>(function Scroll
       className={cx("lg-scroll", className)}
       style={style}
       radius={radius}
+      finish={finish}
       blur={blur}
       tint={tint}
       refraction={refraction}
@@ -122,8 +139,8 @@ export const ScrollArea = forwardRef<HTMLDivElement, GlassProps>(function Scroll
       >
         {/* Sticky controls keep wheel and trackpad input inside the native scrollport. */}
         <div ref={controls} className="lg-scroll-controls" aria-hidden="true">
-          <Rail axis="y" refraction={refraction} />
-          <Rail axis="x" refraction={refraction} />
+          <Rail axis="y" refraction={refraction} finish={finish} />
+          <Rail axis="x" finish={finish} refraction={refraction} />
         </div>
         <div className="lg-scroll-content" ref={content}>
           {children}

@@ -2,7 +2,7 @@
 import { useId, useRef, useState, useEffect, type ReactNode, type HTMLAttributes } from "react"
 import { createPortal } from "react-dom"
 import { Button, IconButton, type ButtonProps } from "./controls.js"
-import { Glass, Lens } from "./glass.js"
+import { Glass, useFinish, Lens } from "./glass.js"
 import { SearchInput } from "./fields.js"
 import { cx, useControllable, moveFocus } from "./utils.js"
 
@@ -35,6 +35,7 @@ export function Dialog({
   closeLabel = "Close",
   side = "center",
 }: DialogProps) {
+  const frosted = useFinish() === "frosted"
   const [shown, set] = useControllable(open, defaultOpen, onOpenChange)
   const id = useId(),
     ref = useRef<HTMLDialogElement>(null)
@@ -77,7 +78,7 @@ export function Dialog({
         }}
       >
         {shown && (
-          <div className="lg-modal-body lg-surface">
+          <div className={cx("lg-modal-body lg-surface", frosted && "lg-frosted")}>
             <Lens />
             <div className="lg-modal-head">
               <h2 id={id + "-title"}>{title}</h2>
@@ -135,6 +136,7 @@ export function Popover({
     if (!shown || !mounted) return
     const host = anchor.current!,
       box = panel.current!
+    box.style.colorScheme = getComputedStyle(host).colorScheme
     function layout() {
       const a = host.getBoundingClientRect()
       const w = box.offsetWidth,
@@ -347,7 +349,12 @@ export function Tooltip({
       {...props}
     >
       {children}
-      <span hidden={hide} role="tooltip" id={id}>
+      <span
+        className={useFinish() === "frosted" ? "lg-frosted" : undefined}
+        hidden={hide}
+        role="tooltip"
+        id={id}
+      >
         {content}
       </span>
     </span>

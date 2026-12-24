@@ -22,7 +22,7 @@ const entries: [DemoName, icons.LucideIcon, string, string, string][] = [
     icons.MousePointerClick,
     "按钮",
     "Trigger an action with press feedback, a loading state and four finishes.",
-    "size · variant · loading · onClick",
+    "size · variant · finish · loading · onClick",
   ],
   [
     "Switch",
@@ -268,7 +268,7 @@ const entries: [DemoName, icons.LucideIcon, string, string, string][] = [
     icons.Layers,
     "玻璃容器",
     "Build your own surface with adjustable blur, tint and rim refraction.",
-    "radius · blur · tint · refraction · highlight",
+    "radius · finish · blur · tint · refraction · highlight",
   ],
   [
     "Card",

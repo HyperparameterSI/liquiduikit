@@ -56,3 +56,19 @@ test("every public component has a rendering example and a valid copyable TSX sn
     await server.close()
   }
 })
+
+test("the frosted finish is SSR safe, scoped and overridable", () => {
+  const html = renderToString(
+    h(
+      kit.GlassProvider,
+      { finish: "frosted" },
+      h(kit.Glass, null, h(kit.Button, null, "Download")),
+      h(kit.Button, { finish: "clear" }, "Clear"),
+      h(kit.GlassProvider, { finish: "clear" }, h(kit.Button, null, "Nested")),
+    ),
+  )
+  assert.equal(html.match(/lg-frosted/g)?.length, 2)
+  assert.doesNotMatch(html, / finish=/)
+  assert.match(html, /lg-frost-label/)
+  assert.doesNotMatch(renderToString(h(kit.Button, null, "Default")), /lg-frosted/)
+})

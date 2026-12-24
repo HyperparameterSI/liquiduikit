@@ -6,10 +6,11 @@ import {
   type ComponentPropsWithoutRef as Props,
   type ReactNode,
 } from "react"
-import { Lens } from "./glass.js"
+import { Lens, useFinish, type Material } from "./glass.js"
 import { cx, useControllable, moveFocus, clamp, type Choice, type Style } from "./utils.js"
 
 export interface ButtonProps extends Props<"button"> {
+  finish?: Material["finish"]
   variant?: "glass" | "primary" | "danger" | "ghost"
   size?: "sm" | "md" | "lg"
   loading?: boolean
@@ -20,6 +21,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     className,
     children,
     variant = "glass",
+    finish,
     type = "button",
     size = "md",
     loading,
@@ -28,6 +30,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref,
 ) {
+  const frosted = useFinish(finish) === "frosted" && variant === "glass"
   return (
     <button
       ref={ref}
@@ -42,9 +45,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled || loading}
       {...props}
     >
-      {variant !== "ghost" && <Lens />}
+      {variant !== "ghost" && <Lens finish={finish} />}
       {loading && <span className="lg-spinner" aria-hidden />}
-      {children}
+      {frosted && typeof children === "string" ? (
+        <span className="lg-frost-label">{children}</span>
+      ) : (
+        children
+      )}
     </button>
   )
 })

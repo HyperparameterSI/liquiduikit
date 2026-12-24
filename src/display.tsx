@@ -1,7 +1,7 @@
 "use client"
 import { Children, useState, type ComponentPropsWithoutRef as Props, type ReactNode } from "react"
 import { Button, IconButton } from "./controls.js"
-import { Glass, Lens, type GlassProps } from "./glass.js"
+import { Glass, useFinish, Lens, type GlassProps } from "./glass.js"
 import { cx, clamp, useControllable, type Style } from "./utils.js"
 
 export function Card({
@@ -219,7 +219,10 @@ export function Collapsible({
   ...props
 }: Omit<Props<"details">, "title"> & { title: ReactNode }) {
   return (
-    <details className={cx("lg-details lg-surface", className)} {...props}>
+    <details
+      className={cx("lg-details lg-surface", useFinish() === "frosted" && "lg-frosted", className)}
+      {...props}
+    >
       <summary>
         {title}
         <span aria-hidden />

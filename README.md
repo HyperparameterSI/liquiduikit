@@ -59,10 +59,32 @@ export function SoundControls() {
 
 可以给原生输入控件传递 name、required、disabled 等属性。状态接口使用 value / defaultValue / onValueChange，布尔选择控件使用 checked / defaultChecked / onCheckedChange。Toggle 通过 pressed 管理。对话框通过 open 和 onOpenChange 管理。所有示例在 [demos.tsx](docs/demos.tsx)，可复制片段中含图标时请另装 lucide-react。
 
+## 轻磨砂主题
+
+在展示页点击「轻磨砂」，或通过 `?finish=frosted` 直接预览。默认使用原有的通透玻璃。磨砂款给表面加上细颗粒、柔和的内阴影和雾面反光，玻璃按钮还带有随指针移动的蓝紫色光。
+
+```tsx
+import { Button, GlassProvider, Select } from "@liquiduikit/react"
+import "@liquiduikit/react/styles.css"
+
+export function Example() {
+  return (
+    <GlassProvider finish="frosted">
+      <Button>Download</Button>
+      <Select aria-label="城市"><option>Paris</option><option>Kyoto</option></Select>
+      <Button finish="clear">Preview</Button>
+    </GlassProvider>
+  )
+}
+```
+
+单个 Button、Glass、ScrollArea 也可以直接传 `finish="frosted"`。默认磨砂模糊为 18px，折射为 0.45。通过 CSS 的 `color-scheme` 适配明暗底色，可用 `--lg-frost-ink` 覆盖文字颜色。严格 CSP 下或需要光滑表面时，可设 `--lg-grain: none` 关闭内嵌噪点纹理。
+
 ## 材质与兼容性
 
 | 选项 | 范围 | 用途 |
 | --- | --- | --- |
+| finish | clear / frosted | 通透玻璃或轻磨砂 |
 | blur | 0–60 | 背景模糊像素，低值适合透镜 |
 | tint | 0–1 | 额外的白色着色强度 |
 | refraction | 0–2 | 边缘折射强度，设为 0 关闭位移图 |

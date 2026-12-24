@@ -16,10 +16,13 @@ export function useAnchoredPanel(
     const viewport = window.visualViewport
     const theme = getComputedStyle(host)
     box.dir = theme.direction
+    box.style.colorScheme = theme.colorScheme
     box.style.fontFamily = theme.fontFamily
     box.style.fontSize = theme.fontSize
     box.style.letterSpacing = theme.letterSpacing
     for (const key of [
+      "--lg-frost-ink",
+      "--lg-grain",
       "--lg-select-fill",
       "--lg-select-text",
       "--lg-color-fill",

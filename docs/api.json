@@ -2,6 +2,7 @@
   "Button": {
     "size?": "\"sm\" | \"md\" | \"lg\"",
     "variant?": "\"glass\" | \"primary\" | \"danger\" | \"ghost\"",
+    "finish?": "\"clear\" | \"frosted\"",
     "loading?": "boolean",
     "onClick?": "MouseEventHandler<HTMLButtonElement>"
   },
@@ -218,6 +219,7 @@
   },
   "Glass": {
     "radius?": "string | number",
+    "finish?": "\"clear\" | \"frosted\"",
     "blur?": "number",
     "tint?": "number",
     "refraction?": "number",

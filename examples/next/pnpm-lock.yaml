@@ -189,7 +189,7 @@ packages:
     os: [win32]
 
   '@liquiduikit/react@file:../../public/liquiduikit-react-0.1.0.tgz':
-    resolution: {integrity: sha512-yjDXVwhbX4TYVFrW5xoJi8JBSdZlXf2X6Iwm/vNDVUuoXnC6JBhYLTR96hsnvpzvoC941qjISyPBQtc9jcewAw==, tarball: file:../../public/liquiduikit-react-0.1.0.tgz}
+    resolution: {integrity: sha512-7dpFIhPanHeSvOvvIN0SZeY/me40Ta1bMs6GtTqDtV4P75RWuzWOZkPngS1U+OeUNFLPGUcIdSRirbVSDuc5UQ==, tarball: file:../../public/liquiduikit-react-0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       react: '>=18.2.0 <20'

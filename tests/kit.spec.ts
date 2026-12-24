@@ -644,3 +644,29 @@ test.describe("mobile glass controls", () => {
     await expect(field).toHaveText("Paris")
   })
 })
+
+test("frosted material follows the gallery, popups and copied examples independently of dark mode", async ({
+  page,
+}) => {
+  const frost = page.getByRole("button", { name: "Frosted", exact: true })
+  await frost.click()
+  await expect(page.locator(".kit-frost-sample .lg-frosted")).toBeVisible()
+  await page.reload()
+  await expect(frost).toHaveAttribute("aria-pressed", "true")
+  for (const selector of [".lg-select", ".lg-date", ".lg-color"]) {
+    const entry = page.locator("article " + selector).first()
+    await expect(entry.locator(":scope > .lg-frosted")).toBeVisible()
+    await entry.locator("button").first().click()
+    const lens = page.locator(".lg-floating > .lg-frosted")
+    await expect(lens).toBeVisible()
+    await page.keyboard.press("Escape")
+  }
+  await page.getByRole("button", { name: "Toggle theme" }).click()
+  await expect(page.locator(".kit")).toHaveAttribute("data-dark", "true")
+  await page.getByRole("button", { name: "View code for Button", exact: true }).click()
+  await expect(page.getByRole("dialog").locator("code")).toContainText('finish="frosted"')
+  await page.keyboard.press("Escape")
+  await frost.click()
+  await expect(page.locator(".lg-frosted")).toHaveCount(0)
+  await expect(page.locator(".kit")).toHaveAttribute("data-dark", "true")
+})

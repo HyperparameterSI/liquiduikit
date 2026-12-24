@@ -14,6 +14,8 @@ import { lensMap } from "./optics.js"
 import { cx, clamp, type Style } from "./utils.js"
 
 export interface Material {
+  /** Surface finish. Defaults to the original clear lens. */
+  finish?: "clear" | "frosted"
   /** Background blur in CSS pixels. */
   blur?: number
   /** Strength of the white layer, from 0 to 1. */
@@ -29,12 +31,18 @@ export function GlassProvider({ children, ...settings }: Material & { children?:
   return <options.Provider value={{ ...parent, ...settings }}>{children}</options.Provider>
 }
 
+export function useFinish(local?: Material["finish"]) {
+  const inherited = useContext(options)
+  return local ?? inherited.finish ?? "clear"
+}
+
 export function Lens(props: Material) {
   const inherited = useContext(options)
   const {
+    finish = inherited.finish ?? "clear",
     blur = inherited.blur,
     tint = inherited.tint,
-    refraction = inherited.refraction ?? 1,
+    refraction = inherited.refraction ?? (finish === "frosted" ? 0.45 : 1),
     highlight = inherited.highlight ?? true,
   } = props
   const surface = useRef<HTMLSpanElement>(null)
@@ -94,18 +102,25 @@ export function Lens(props: Material) {
         el!.style.setProperty("--lg-light", x + "px " + y + "px")
         const dx = x / rect.width - 0.5,
           dy = y / rect.height - 0.5
+        if (finish === "frosted") el!.style.setProperty("--lg-drift", dx * 22 + "%")
         el!.style.setProperty("--lg-angle", Math.atan2(dy, dx) + "rad")
         if (host!.classList.contains("lg-press")) {
           host!.style.setProperty("--lg-offset", dx * 7 + "px " + dy * 6 + "px")
         }
       })
     }
+    const reset = () => {
+      cancelAnimationFrame(pending)
+      el?.style.removeProperty("--lg-drift")
+    }
     host.addEventListener("pointermove", shine, { passive: true })
+    host.addEventListener("pointerleave", reset)
     return () => {
       host.removeEventListener("pointermove", shine)
-      cancelAnimationFrame(pending)
+      host.removeEventListener("pointerleave", reset)
+      reset()
     }
-  }, [highlight])
+  }, [highlight, finish])
 
   const style: Style = {}
   if (blur != null) style["--lg-blur"] = clamp(blur, 0, 60) + "px"
@@ -114,7 +129,7 @@ export function Lens(props: Material) {
   return (
     <span
       aria-hidden="true"
-      className={cx("lg-lens", highlight && "lg-shine")}
+      className={cx("lg-lens", finish === "frosted" && "lg-frosted", highlight && "lg-shine")}
       ref={surface}
       style={style}
     >
@@ -155,7 +170,7 @@ export function Lens(props: Material) {
 
 export type GlassProps = HTMLAttributes<HTMLDivElement> & Material & { radius?: number | string }
 export const Glass = forwardRef<HTMLDivElement, GlassProps>(function Glass(
-  { className, children, style, radius, blur, tint, refraction, highlight, ...rest },
+  { className, children, style, radius, finish, blur, tint, refraction, highlight, ...rest },
   ref,
 ) {
   return (
@@ -165,7 +180,7 @@ export const Glass = forwardRef<HTMLDivElement, GlassProps>(function Glass(
       style={{ borderRadius: radius, ...style }}
       {...rest}
     >
-      <Lens blur={blur} tint={tint} refraction={refraction} highlight={highlight} />
+      <Lens finish={finish} blur={blur} tint={tint} refraction={refraction} highlight={highlight} />
       {children}
     </div>
   )

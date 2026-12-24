@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef, type ReactNode } from "react"
 import {
+  Layers,
   ArrowLeft,
   ArrowUpRight,
   BookOpen,
@@ -28,7 +29,7 @@ import {
   CircleSlash,
   X,
 } from "lucide-react"
-import { Glass, GlassProvider, Lens, SearchInput, Select, Slider } from "../src/index.js"
+import { Button, Glass, GlassProvider, Lens, SearchInput, Select, Slider } from "../src/index.js"
 import { catalog, scenes, sceneNames, type Entry, type Scene } from "./catalog"
 import drop from "./drop.svg"
 import "../src/styles.css"
@@ -129,7 +130,7 @@ function Code({ children, t }: { children: string; t: T }) {
             ? t("Press ⌘/Ctrl+C", "按 ⌘/Ctrl+C")
             : t("Copy", "复制")}
       </button>
-      <pre tabIndex={0}>
+      <pre className="liquid-scrollable" tabIndex={0}>
         <code ref={ref}>{children}</code>
       </pre>
     </div>
@@ -156,7 +157,7 @@ function Modal({
     <dialog
       ref={ref}
       aria-label={title}
-      className="kit-modal"
+      className="kit-modal liquid-scrollable"
       onCancel={close}
       onClick={(e) => {
         if (e.target === e.currentTarget) close()
@@ -283,24 +284,43 @@ function Sample({ item, scene, clear }: { item: Entry; scene?: Scene; clear?: bo
   )
 }
 
-function Playground({ start, scene, t }: { start: Entry; scene?: Scene; t: T }) {
-  const [item, choose] = useState(start)
-  const [material, set] = useState(defaultMaterial)
-  const { blur, tint, refraction } = material
-  const sample =
+function sampleCode(item: Entry, frosted: boolean, controls?: typeof defaultMaterial) {
+  if (!frosted && !controls) return item.source
+  const props =
+    (frosted ? ' finish="frosted"' : "") +
+    (controls
+      ? ` blur={${controls.blur}} tint={${controls.tint / 100}} refraction={${controls.refraction / 100}}`
+      : "")
+  return (
     item.source.replace(
       /import \{ (.*?) \} from "@liquiduikit\/react"/,
       'import { GlassProvider, $1 } from "@liquiduikit/react"',
     ) +
-    "\n\nexport function Preview() {\n  return (\n    <GlassProvider blur={" +
-    blur +
-    "} tint={" +
-    tint / 100 +
-    "} refraction={" +
-    refraction / 100 +
-    "}>\n      <" +
-    item.name +
-    "Demo />\n    </GlassProvider>\n  )\n}"
+    `\n\nexport function Preview() {
+  return (
+    <GlassProvider${props}>
+      <${item.name}Demo />
+    </GlassProvider>
+  )
+}`
+  )
+}
+function Playground({
+  start,
+  scene,
+  t,
+  frosted,
+}: {
+  start: Entry
+  scene?: Scene
+  t: T
+  frosted: boolean
+}) {
+  const initial = frosted ? { blur: 18, tint: 6, refraction: 45 } : defaultMaterial
+  const [item, choose] = useState(start)
+  const [material, set] = useState(initial)
+  const { blur, tint, refraction } = material
+  const sample = sampleCode(item, frosted, material)
   return (
     <>
       <div className="kit-bench">
@@ -323,7 +343,7 @@ function Playground({ start, scene, t }: { start: Entry; scene?: Scene; t: T }) 
             <button
               className="kit-action"
               aria-label={t("Reset", "重置")}
-              onClick={() => set(defaultMaterial)}
+              onClick={() => set(initial)}
             >
               <RotateCcw />
             </button>
@@ -353,7 +373,7 @@ function Playground({ start, scene, t }: { start: Entry; scene?: Scene; t: T }) 
   )
 }
 
-function Guide({ id, t }: { id: string; t: T }) {
+function Guide({ id, t, archive }: { id: string; t: T; archive: string }) {
   const [framework, choose] = useState(0)
   const [name, file, adapter, en, zh] = templates[framework]
   const css = 'import "@liquiduikit/react/styles.css"'
@@ -366,7 +386,7 @@ function Guide({ id, t }: { id: string; t: T }) {
             "准备 React 18.2 或 19 项目。将压缩包下载到项目根目录，直接安装本地包。",
           )}
         </p>
-        <a href={"/" + pkg} className="kit-link" download>
+        <a href={archive} className="kit-link" download={pkg}>
           <Download size={16} />
           {pkg}
         </a>
@@ -430,6 +450,18 @@ function Guide({ id, t }: { id: string; t: T }) {
             'import { Button, GlassProvider } from "@liquiduikit/react"\n\n<GlassProvider blur={4} tint={0.15} refraction={1.2}>\n  <Button variant="primary">Save</Button>\n</GlassProvider>'
           }
         </Code>
+        <h2>{t("Frosted glass", "轻磨砂玻璃")}</h2>
+        <p>
+          {t(
+            "Use the frosted finish on a group or a single button. Set finish to clear to restore the transparent lens locally.",
+            "用 GlassProvider 统一设置磨砂质感，也可以单独给 Button 或 Glass 设置 finish。局部设为 clear 可切回通透玻璃。",
+          )}
+        </p>
+        <Code t={t}>
+          {
+            'import { Button, GlassProvider } from "@liquiduikit/react"\n\n<GlassProvider finish="frosted">\n  <Button>Download</Button>\n  <Button finish="clear">Preview</Button>\n</GlassProvider>'
+          }
+        </Code>
         <h2>CSS</h2>
         <Code t={t}>
           {
@@ -472,13 +504,52 @@ function Guide({ id, t }: { id: string; t: T }) {
   )
 }
 
-export function Showcase({
-  initialChinese = false,
-  home,
-}: {
+type ShowcaseProps = {
   initialChinese?: boolean
   home?: string
-}) {
+  initialFrosted?: boolean
+  archive?: string
+  alpine?: string
+}
+export function Showcase(props: ShowcaseProps) {
+  const [frosted, setFrosted] = useState(!!props.initialFrosted)
+  useEffect(() => {
+    if (props.initialFrosted) return
+    const preset = new URLSearchParams(location.search).get("finish")
+    if (preset === "frosted" || preset === "clear") setFrosted(preset === "frosted")
+    else
+      try {
+        setFrosted(localStorage.getItem("kit-finish") === "frosted")
+      } catch {}
+  }, [props.initialFrosted])
+  function switchFinish() {
+    setFrosted(!frosted)
+    if (props.initialFrosted) return
+    const finish = frosted ? "clear" : "frosted"
+    try {
+      localStorage.setItem("kit-finish", finish)
+    } catch {}
+    const url = new URL(location.href)
+    if (url.searchParams.has("finish")) {
+      url.searchParams.set("finish", finish)
+      history.replaceState(history.state, "", url)
+    }
+  }
+  return (
+    <GlassProvider finish={frosted ? "frosted" : "clear"}>
+      <ShowcaseContent {...props} frosted={frosted} switchFinish={switchFinish} />
+    </GlassProvider>
+  )
+}
+function ShowcaseContent({
+  initialChinese = false,
+  initialFrosted,
+  home,
+  archive = "/" + pkg,
+  alpine = "/alpine.webp",
+  frosted,
+  switchFinish,
+}: ShowcaseProps & { frosted: boolean; switchFinish: () => void }) {
   const [page, navigate] = useState("components")
   const [zh, setZh] = useState(initialChinese)
   const [dark, setDark] = useState(false)
@@ -526,10 +597,12 @@ export function Showcase({
     }
     visit()
     try {
-      const backdrop = localStorage.getItem("kit-scene") as Background | null
-      if (backdrop && (backdrop === "mixed" || sceneNames.includes(backdrop)))
-        setBackground(backdrop)
-      setDark(localStorage.getItem("kit-theme") === "dark")
+      if (!initialFrosted) {
+        const backdrop = localStorage.getItem("kit-scene") as Background | null
+        if (backdrop && (backdrop === "mixed" || sceneNames.includes(backdrop)))
+          setBackground(backdrop)
+        setDark(localStorage.getItem("kit-theme") === "dark")
+      }
       const lang = localStorage.getItem("kit-lang")
       if (lang) setZh(lang === "zh")
     } catch {}
@@ -577,12 +650,21 @@ export function Showcase({
     "可交互的 React 液态玻璃组件。",
   )
   return (
-    <div className="kit" data-dark={dark} lang={zh ? "zh-CN" : "en"}>
+    <div
+      className="kit"
+      data-finish={frosted ? "frosted" : "clear"}
+      data-dark={dark}
+      lang={zh ? "zh-CN" : "en"}
+    >
       <div
         className="kit-wallpaper"
         data-alpine={!scene}
         aria-hidden
-        style={{ backgroundImage: "url(" + (scene ? scenes[scene] : "/alpine.webp") + ")" }}
+        style={
+          frosted && !scene
+            ? undefined
+            : { backgroundImage: "url(" + (scene ? scenes[scene] : alpine) + ")" }
+        }
       />
       <header className="kit-top" data-scrolled={scrolled}>
         <button
@@ -719,33 +801,60 @@ export function Showcase({
                 </p>
               )}
             </div>
-            {!guide && (
-              <div className="kit-view">
-                <ScenePicker
-                  value={gallery ? background : scene}
-                  set={setScene}
-                  gallery={gallery}
-                  t={t}
-                />
-                {gallery && (
-                  <div className="kit-layout kit-pane">
-                    <Lens blur={16} />
-                    {[LayoutGrid, List].map((Icon, i) => (
-                      <button
-                        className="kit-action"
-                        key={i}
-                        aria-pressed={list === !!i}
-                        aria-label={i ? t("List view", "列表视图") : t("Grid view", "网格视图")}
-                        onClick={() => toggle(!!i)}
-                      >
-                        <Icon />
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+            <div className="kit-view">
+              <button
+                className="kit-action kit-finish kit-pane"
+                aria-pressed={frosted}
+                onClick={switchFinish}
+                title={t("Frosted glass", "轻磨砂玻璃")}
+              >
+                <Lens blur={16} />
+                <Layers />
+                {t("Frosted", "轻磨砂")}
+              </button>
+              {!guide && (
+                <>
+                  <ScenePicker
+                    value={gallery ? background : scene}
+                    set={setScene}
+                    gallery={gallery}
+                    t={t}
+                  />
+                  {gallery && (
+                    <div className="kit-layout kit-pane">
+                      <Lens blur={16} />
+                      {[LayoutGrid, List].map((Icon, i) => (
+                        <button
+                          className="kit-action"
+                          key={i}
+                          aria-pressed={list === !!i}
+                          aria-label={i ? t("List view", "列表视图") : t("Grid view", "网格视图")}
+                          onClick={() => toggle(!!i)}
+                        >
+                          <Icon />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
           </div>
+          {gallery && frosted && !list && (
+            <div className="kit-frost-sample">
+              <Button
+                size="lg"
+                onClick={() => {
+                  const a = document.createElement("a")
+                  a.download = pkg
+                  a.href = archive
+                  a.click()
+                }}
+              >
+                Download UI Kit
+              </Button>
+            </div>
+          )}
           {gallery && (
             <div className="kit-grid" data-list={list} data-mixed={background === "mixed"}>
               {catalog.map((x) => (
@@ -770,12 +879,13 @@ export function Showcase({
           {guide && (
             <div className="kit-reading kit-pane">
               <Lens blur={22} refraction={0.6} highlight={false} />
-              <Guide id={page} t={t} />
+              <Guide id={page} t={t} archive={archive} />
             </div>
           )}
           {playground && (
             <Playground
-              key={page}
+              key={page + frosted}
+              frosted={frosted}
               start={catalog.find((x) => x.id === page.slice(11)) ?? catalog[0]}
               scene={scene}
               t={t}
@@ -793,7 +903,7 @@ export function Showcase({
                   <ArrowUpRight size={16} />
                 </a>
               </div>
-              <Code t={t}>{item.source}</Code>
+              <Code t={t}>{sampleCode(item, frosted)}</Code>
               <h2>{t("Key properties", "常用属性")}</h2>
               <table className="kit-api">
                 <thead>
@@ -826,7 +936,7 @@ export function Showcase({
       {code && (
         <Modal title={code.title} close={() => show(undefined)}>
           <Sample item={code} scene={scene} />
-          <Code t={t}>{code.source}</Code>
+          <Code t={t}>{sampleCode(code, frosted)}</Code>
           <a className="kit-link" href={"#" + code.id} onClick={() => show(undefined)}>
             {t("View documentation", "查看文档")}
             <ChevronRight size={16} />
@@ -863,7 +973,7 @@ export function Showcase({
               }
             }}
           />
-          <div className="kit-results" role="listbox" id="kit-results">
+          <div className="kit-results liquid-scrollable" role="listbox" id="kit-results">
             {matches.map((x, i) => (
               <a
                 key={x.id}
