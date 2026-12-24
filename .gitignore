@@ -16,3 +16,5 @@ playwright-report/
 /publish/Liquid-UI-Kit-1080p.mp4
 /publish/Liquid-UI-Kit-Images.zip
 /publish/Liquid-UI-Kit.html
+*.zip
+/publish/Frosted-Story/
