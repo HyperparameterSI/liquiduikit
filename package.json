@@ -30,7 +30,7 @@
     "prepack": "pnpm build:lib",
     "test": "pnpm build && node --test tests/*.test.mjs && playwright test",
     "format": "prettier --write src docs/*.{ts,tsx,css} tests scripts examples/next/app",
-    "archive": "pnpm build:lib && node scripts/api.mjs && node scripts/archive.mjs"
+    "archive": "pnpm build:lib && node scripts/api.mjs && node scripts/archive.mjs && node scripts/skill.mjs"
   },
   "peerDependencies": {
     "react": ">=18.2.0 <20",

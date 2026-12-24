@@ -9,7 +9,7 @@ import {
   ChevronRight,
   CodeXml,
   Command,
-  Copy,
+  Sparkles,
   Download,
   Image as ImageIcon,
   Languages,
@@ -35,13 +35,15 @@ import drop from "./drop.svg"
 import "../src/styles.css"
 import "./showcase.css"
 
+import { Code, type T } from "./code"
+import { SkillGuide } from "./skill"
 import { chinese } from "./chinese"
 
 const repo = "https://github.com/HyperparameterSI/liquiduikit"
-type T = (en: string, zh: string) => string
 const guides = [
   { id: "introduction", en: "Introduction", zh: "简介", Icon: BookOpen },
   { id: "installation", en: "Installation", zh: "安装", Icon: Download },
+  { id: "skill", en: "AI Skill", zh: "AI 技能", Icon: Sparkles },
   { id: "theming", en: "Theming", zh: "主题", Icon: Palette },
 ]
 const marks = [CircleSlash, Zap, MountainSnow, Boxes, Route, Rocket]
@@ -99,44 +101,6 @@ function Github() {
     </svg>
   )
 }
-function Code({ children, t }: { children: string; t: T }) {
-  const [state, set] = useState("")
-  useEffect(() => {
-    if (state) {
-      const id = setTimeout(() => set(""), 2000)
-      return () => clearTimeout(id)
-    }
-  }, [state])
-  const ref = useRef<HTMLElement>(null)
-  return (
-    <div className="kit-code kit-pane">
-      <Lens blur={14} refraction={0.45} highlight={false} />
-      <button
-        className="kit-action"
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(children)
-            set("copied")
-          } catch {
-            window.getSelection()?.selectAllChildren(ref.current!)
-            set("select")
-          }
-        }}
-      >
-        {state === "copied" ? <Check /> : <Copy />}
-        {state === "copied"
-          ? t("Copied", "已复制")
-          : state === "select"
-            ? t("Press ⌘/Ctrl+C", "按 ⌘/Ctrl+C")
-            : t("Copy", "复制")}
-      </button>
-      <pre className="liquid-scrollable" tabIndex={0}>
-        <code ref={ref}>{children}</code>
-      </pre>
-    </div>
-  )
-}
-
 function Modal({
   title,
   children,
@@ -391,6 +355,10 @@ function Guide({ id, t, archive }: { id: string; t: T; archive: string }) {
           {pkg}
         </a>
         <Code t={t}>{"pnpm add ./" + pkg}</Code>
+        <a className="kit-link" href="#skill">
+          <Sparkles size={16} />
+          {t("Set up with AI Skill", "使用 AI 技能接入")}
+        </a>
         <h2>{t("Template", "项目模板")}</h2>
         <div className="kit-templates">
           {templates.map(([label], i) => {
@@ -579,7 +547,8 @@ function ShowcaseContent({
   }
   const t: T = (en, cn) => (zh ? cn : en)
   const item = catalog.find((x) => x.id === page)
-  const guide = guides.find((x) => x.id === page)
+  const skill = page === "skill" || page.startsWith("skill/")
+  const guide = guides.find((x) => x.id === (skill ? "skill" : page))
   const playground = page.startsWith("playground")
   const gallery = !item && !guide && !playground
   const title =
@@ -589,9 +558,12 @@ function ShowcaseContent({
       : playground
         ? t("Playground", "调试台")
         : t("Components", "组件"))
-  const matches = catalog.filter((x) =>
-    (x.name + x.zh + x.title + x.id).toLowerCase().includes(query.toLowerCase().trim()),
-  )
+  const term = query.toLowerCase().trim()
+  const matches = catalog
+    .filter((x) => (x.name + x.zh + x.title + x.id).toLowerCase().includes(term))
+    .map(({ id, title, Icon }) => ({ id, title, Icon }))
+  if (term.length >= 2 && "ai skill 技能 codex cursor claude code".includes(term))
+    matches.unshift({ id: "skill", title: t("AI Skill", "AI 技能"), Icon: Sparkles })
   const toggleSearch = (open: boolean) => {
     find(open)
     select(0)
@@ -650,8 +622,11 @@ function ShowcaseContent({
       <a href="#playground" aria-current={playground ? "page" : undefined}>
         {t("Playground", "调试台")}
       </a>
-      <a href="#introduction" aria-current={guide ? "page" : undefined}>
+      <a href="#introduction" aria-current={guide && !skill ? "page" : undefined}>
         {t("Docs", "文档")}
+      </a>
+      <a className="kit-nav-skill" href="#skill" aria-current={skill ? "page" : undefined}>
+        <Sparkles size={15} aria-hidden /> Skill
       </a>
     </>
   )
@@ -758,7 +733,7 @@ function ShowcaseContent({
           <nav className="kit-mobile">{navLinks}</nav>
           <h2>{t("Getting Started", "快速开始")}</h2>
           {guides.map(({ id, en, zh: cn, Icon }) => (
-            <a href={"#" + id} key={id} aria-current={page === id ? "page" : undefined}>
+            <a href={"#" + id} key={id} aria-current={guide?.id === id ? "page" : undefined}>
               <Icon />
               {t(en, cn)}
             </a>
@@ -801,6 +776,14 @@ function ShowcaseContent({
                 {gallery && <span>{catalog.length}</span>}
               </div>
               {gallery && <p>{description}</p>}
+              {skill && (
+                <p>
+                  {t(
+                    `Give your coding agent the React package and working examples for all ${catalog.length} components.`,
+                    `让编程助手直接使用 React 安装包和 ${catalog.length} 个组件的真实代码示例。`,
+                  )}
+                </p>
+              )}
               {playground && (
                 <p>
                   {t(
@@ -853,7 +836,7 @@ function ShowcaseContent({
               )}
             </div>
           </div>
-          {gallery && frosted && !list && (
+          {gallery && frosted && !list && !home && (
             <div className="kit-frost-sample">
               <Button
                 size="lg"
@@ -889,7 +872,8 @@ function ShowcaseContent({
               ))}
             </div>
           )}
-          {guide && (
+          {skill && <SkillGuide key={page} t={t} frosted={frosted} start={page.split("/")[1]} />}
+          {guide && !skill && (
             <div className="kit-reading kit-pane">
               <Lens blur={22} refraction={0.6} highlight={false} />
               <Guide id={page} t={t} archive={archive} />
@@ -917,6 +901,10 @@ function ShowcaseContent({
                 </a>
               </div>
               <Code t={t}>{sampleCode(item, frosted)}</Code>
+              <a className="kit-link" href={"#skill/" + item.id}>
+                <Sparkles size={16} />
+                {t("Use " + item.title + " with AI Skill", "用 AI 技能接入 " + item.title)}
+              </a>
               <h2>{t("Key properties", "常用属性")}</h2>
               <table className="kit-api">
                 <thead>
@@ -950,10 +938,15 @@ function ShowcaseContent({
         <Modal title={code.title} close={() => show(undefined)}>
           <Sample item={code} scene={scene} />
           <Code t={t}>{sampleCode(code, frosted)}</Code>
-          <a className="kit-link" href={"#" + code.id} onClick={() => show(undefined)}>
-            {t("View documentation", "查看文档")}
-            <ChevronRight size={16} />
-          </a>
+          <div className="kit-skill-links">
+            <a className="kit-link" href={"#skill/" + code.id} onClick={() => show(undefined)}>
+              <Sparkles size={16} /> {t("Use with AI Skill", "用 AI 技能接入")}
+            </a>
+            <a className="kit-link" href={"#" + code.id} onClick={() => show(undefined)}>
+              {t("View documentation", "查看文档")}
+              <ChevronRight size={16} />
+            </a>
+          </div>
         </Modal>
       )}
       {finder && (

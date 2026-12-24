@@ -7,7 +7,10 @@ const output = join(site, "src/kit")
 const manifest = JSON.parse(await readFile("package.json", "utf8"))
 const archive = manifest.name.slice(1).replace("/", "-") + "-" + manifest.version + ".tgz"
 await mkdir(output, { recursive: true })
-await copyFile("public/" + archive, join(site, "public", archive))
+if (!process.argv.includes("--docs-only")) {
+  await copyFile("public/" + archive, join(site, "public", archive))
+}
+await copyFile("public/liquid-ui-kit-skill.zip", join(site, "public/liquid-ui-kit-skill.zip"))
 await cp("docs/art", join(output, "art"), { recursive: true })
 for (const file of [
   "drop.svg",
@@ -16,6 +19,9 @@ for (const file of [
   "showcase.css",
   "catalog.ts",
   "showcase.tsx",
+  "code.tsx",
+  "skill.tsx",
+  "skill.css",
   "demos.tsx",
 ]) {
   const code = await readFile("docs/" + file, "utf8")

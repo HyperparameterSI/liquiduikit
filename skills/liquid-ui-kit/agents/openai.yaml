@@ -1,0 +1,4 @@
+interface:
+  display_name: "Liquid UI Kit"
+  short_description: "Build React interfaces with Liquid UI Kit glass components"
+  default_prompt: "Use $liquid-ui-kit to build a frosted React settings panel with accessible controls."
