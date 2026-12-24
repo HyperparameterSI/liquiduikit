@@ -84,3 +84,22 @@ export {
   type ProgressProps,
 } from "./display.js"
 export type { Choice } from "./utils.js"
+
+export {
+  AreaChart,
+  LineChart,
+  BarChart,
+  PieChart,
+  RadarChart,
+  RadialChart,
+  MetricCard,
+  type ChartSeries,
+  type ChartSlice,
+  type SeriesChartProps,
+  type LineChartProps,
+  type BarChartProps,
+  type RadarChartProps,
+  type PieChartProps,
+  type RadialChartProps,
+  type MetricCardProps,
+} from "./charts.js"

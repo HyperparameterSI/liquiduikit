@@ -1411,3 +1411,266 @@ export function AspectRatioDemo() {
   )
 }
 ```
+
+## MetricCard · 指标卡
+
+Pair a headline value with its percentage change and a compact trend line.
+
+- `title: string`
+- `value: string | number`
+- `change?: number`
+- `data?: readonly number[]`
+- `lineColor?: string`
+- `finish?: "clear" | "frosted"`
+
+```tsx
+"use client"
+
+import { MetricCard } from "@liquiduikit/react"
+
+export function MetricCardDemo({ index = 0, zh = false }: { index?: number; zh?: boolean } = {}) {
+  const metrics = [
+    {
+      title: zh ? "访客数" : "Visitors",
+      value: "24,891",
+      change: 18.4,
+      data: [12, 16, 14, 22, 19, 25, 17, 22, 28, 26, 34, 31, 42],
+    },
+    {
+      title: zh ? "转化次数" : "Conversions",
+      value: "1,432",
+      change: 9.6,
+      data: [15, 13, 17, 21, 18, 24, 31, 22, 25, 32, 30, 37, 41],
+    },
+    {
+      title: zh ? "跳出率" : "Bounce rate",
+      value: "32.8%",
+      change: -4.2,
+      data: [42, 36, 40, 33, 38, 25, 24, 29, 18, 21, 15, 19, 12],
+    },
+  ]
+  return <MetricCard {...metrics[index]} lineColor={`var(--lg-chart-${index + 1})`} />
+}
+```
+
+## AreaChart · 面积图
+
+Compare continuous series with translucent fills. Select legend items to isolate a trend.
+
+- `title: string`
+- `labels: readonly string[]`
+- `series: readonly ChartSeries[]`
+- `curve?: "step" | "smooth" | "linear"`
+- `height?: number`
+- `showLegend?: boolean`
+- `formatValue?: ((value: number) => string)`
+- `finish?: "clear" | "frosted"`
+
+```tsx
+"use client"
+
+import { AreaChart } from "@liquiduikit/react"
+
+export function AreaChartDemo({ zh = false }: { zh?: boolean } = {}) {
+  return (
+    <AreaChart
+      title={zh ? "访问趋势" : "Visitors"}
+      labels={
+        zh
+          ? Array.from({ length: 12 }, (_, i) => i + 1 + "月")
+          : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+      }
+      series={[
+        {
+          label: zh ? "桌面端" : "Desktop",
+          values: [1040, 1960, 1530, 2750, 2300, 3040, 1980, 2450, 3360, 2570, 2860, 3520],
+        },
+        {
+          label: zh ? "移动端" : "Mobile",
+          values: [570, 1150, 810, 1380, 1140, 1930, 1360, 1730, 1560, 2050, 1400, 2380],
+        },
+      ]}
+    />
+  )
+}
+```
+
+## PieChart · 饼图与环形图
+
+Show each category’s share of a total. Set innerRadius to zero for a solid pie.
+
+- `title: string`
+- `data: readonly ChartSlice[]`
+- `innerRadius?: number`
+- `centerLabel?: string`
+- `height?: number`
+- `showLegend?: boolean`
+- `formatValue?: ((value: number) => string)`
+- `finish?: "clear" | "frosted"`
+
+```tsx
+"use client"
+
+import { PieChart } from "@liquiduikit/react"
+
+export function PieChartDemo({ zh = false }: { zh?: boolean } = {}) {
+  return (
+    <PieChart
+      title={zh ? "流量来源" : "Traffic sources"}
+      centerLabel={zh ? "会话数" : "Sessions"}
+      data={[
+        { label: zh ? "搜索" : "Search", value: 1140 },
+        { label: zh ? "直接访问" : "Direct", value: 720 },
+        { label: zh ? "社交" : "Social", value: 490 },
+        { label: zh ? "邮件" : "Email", value: 250 },
+      ]}
+    />
+  )
+}
+```
+
+## BarChart · 柱状图
+
+Compare categories with grouped or stacked bars. Positive and negative values stack separately.
+
+- `title: string`
+- `labels: readonly string[]`
+- `series: readonly ChartSeries[]`
+- `stacked?: boolean`
+- `height?: number`
+- `showLegend?: boolean`
+- `formatValue?: ((value: number) => string)`
+- `finish?: "clear" | "frosted"`
+
+```tsx
+"use client"
+
+import { BarChart } from "@liquiduikit/react"
+
+export function BarChartDemo({ zh = false }: { zh?: boolean } = {}) {
+  return (
+    <BarChart
+      title={zh ? "新增注册" : "Signups"}
+      labels={
+        zh
+          ? ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+          : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      }
+      series={[
+        { label: zh ? "自然流量" : "Organic", values: [83, 138, 106, 174, 144, 111, 163] },
+        { label: zh ? "付费流量" : "Paid", values: [57, 85, 65, 103, 114, 66, 97] },
+      ]}
+    />
+  )
+}
+```
+
+## LineChart · 折线图
+
+Trace one or more trends using smooth, linear or stepped lines.
+
+- `title: string`
+- `labels: readonly string[]`
+- `series: readonly ChartSeries[]`
+- `curve?: "step" | "smooth" | "linear"`
+- `height?: number`
+- `showLegend?: boolean`
+- `formatValue?: ((value: number) => string)`
+- `finish?: "clear" | "frosted"`
+
+```tsx
+"use client"
+
+import { LineChart } from "@liquiduikit/react"
+
+export function LineChartDemo({ zh = false }: { zh?: boolean } = {}) {
+  return (
+    <LineChart
+      title={zh ? "活跃用户" : "Active users"}
+      labels={
+        zh
+          ? ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+          : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      }
+      series={[
+        { label: zh ? "本周" : "This week", values: [250, 580, 420, 780, 540, 660, 920] },
+        {
+          label: zh ? "上周" : "Last week",
+          values: [150, 245, 350, 265, 470, 320, 510],
+          color: "var(--lg-chart-3)",
+        },
+      ]}
+    />
+  )
+}
+```
+
+## RadarChart · 雷达图
+
+Compare profiles across three or more dimensions on a common scale.
+
+- `title: string`
+- `labels: readonly string[]`
+- `series: readonly ChartSeries[]`
+- `max?: number`
+- `height?: number`
+- `showLegend?: boolean`
+- `formatValue?: ((value: number) => string)`
+- `finish?: "clear" | "frosted"`
+
+```tsx
+"use client"
+
+import { RadarChart } from "@liquiduikit/react"
+
+export function RadarChartDemo({ zh = false }: { zh?: boolean } = {}) {
+  return (
+    <RadarChart
+      title={zh ? "产品评分" : "Product score"}
+      labels={
+        zh
+          ? ["速度", "覆盖", "易用", "价值", "信任", "设计"]
+          : ["Speed", "Reach", "Ease", "Value", "Trust", "Style"]
+      }
+      max={100}
+      series={[
+        { label: zh ? "当前版本" : "Current", values: [92, 66, 93, 74, 87, 94] },
+        { label: zh ? "上个版本" : "Previous", values: [61, 84, 53, 88, 47, 67] },
+      ]}
+    />
+  )
+}
+```
+
+## RadialChart · 径向图
+
+Track progress against a shared goal using concentric rings.
+
+- `title: string`
+- `data: readonly ChartSlice[]`
+- `max?: number`
+- `height?: number`
+- `showLegend?: boolean`
+- `formatValue?: ((value: number) => string)`
+- `finish?: "clear" | "frosted"`
+
+```tsx
+"use client"
+
+import { RadialChart } from "@liquiduikit/react"
+
+export function RadialChartDemo({ zh = false }: { zh?: boolean } = {}) {
+  return (
+    <RadialChart
+      title={zh ? "每日目标" : "Daily goals"}
+      max={100}
+      formatValue={(v) => v + "%"}
+      data={[
+        { label: zh ? "活动" : "Move", value: 88 },
+        { label: zh ? "锻炼" : "Train", value: 72 },
+        { label: zh ? "站立" : "Stand", value: 54 },
+      ]}
+    />
+  )
+}
+```

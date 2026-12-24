@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
+  ChartSpline,
   ChevronDown,
   ChevronRight,
   CodeXml,
@@ -30,7 +31,7 @@ import {
   X,
 } from "lucide-react"
 import { Button, Glass, GlassProvider, Lens, SearchInput, Select, Slider } from "../src/index.js"
-import { catalog, scenes, sceneNames, type Entry, type Scene } from "./catalog"
+import { charts, catalog, scenes, sceneNames, type Entry, type Scene } from "./catalog"
 import drop from "./drop.svg"
 import "../src/styles.css"
 import "./showcase.css"
@@ -40,6 +41,9 @@ import { SkillGuide } from "./skill"
 import { chinese } from "./chinese"
 
 const repo = "https://github.com/HyperparameterSI/liquiduikit"
+const chartExamples = charts.flatMap((item) =>
+  item.id === "metric-card" ? [0, 1, 2].map((index) => ({ item, index })) : [{ item, index: 0 }],
+)
 const guides = [
   { id: "introduction", en: "Introduction", zh: "简介", Icon: BookOpen },
   { id: "installation", en: "Installation", zh: "安装", Icon: Download },
@@ -550,20 +554,26 @@ function ShowcaseContent({
   const skill = page === "skill" || page.startsWith("skill/")
   const guide = guides.find((x) => x.id === (skill ? "skill" : page))
   const playground = page.startsWith("playground")
-  const gallery = !item && !guide && !playground
+  const chartPage = page === "charts"
+  const chartItem = item && charts.includes(item)
+  const gallery = !item && !guide && !playground && !chartPage
   const title =
     item?.title ??
     (guide
       ? t(guide.en, guide.zh)
       : playground
         ? t("Playground", "调试台")
-        : t("Components", "组件"))
+        : chartPage
+          ? t("Charts", "图表")
+          : t("Components", "组件"))
   const term = query.toLowerCase().trim()
   const matches = catalog
     .filter((x) => (x.name + x.zh + x.title + x.id).toLowerCase().includes(term))
     .map(({ id, title, Icon }) => ({ id, title, Icon }))
   if (term.length >= 2 && "ai skill 技能 codex cursor claude code".includes(term))
     matches.unshift({ id: "skill", title: t("AI Skill", "AI 技能"), Icon: Sparkles })
+  if (["chart", "charts", "统计", "统计图", "图表"].includes(term))
+    matches.unshift({ id: "charts", title: t("Charts", "图表"), Icon: ChartSpline })
   const toggleSearch = (open: boolean) => {
     find(open)
     select(0)
@@ -616,8 +626,11 @@ function ShowcaseContent({
   }, [title, frosted, zh])
   const navLinks = (
     <>
-      <a href="#components" aria-current={gallery || item ? "page" : undefined}>
+      <a href="#components" aria-current={gallery || (item && !chartItem) ? "page" : undefined}>
         {t("Components", "组件")}
+      </a>
+      <a href="#charts" aria-current={chartPage || chartItem ? "page" : undefined}>
+        {t("Charts", "图表")}
       </a>
       <a href="#playground" aria-current={playground ? "page" : undefined}>
         {t("Playground", "调试台")}
@@ -744,6 +757,15 @@ function ShowcaseContent({
             {t("All Components", "全部组件")}
             <span>{catalog.length}</span>
           </a>
+          <a
+            className="kit-side-charts"
+            href="#charts"
+            aria-current={chartPage ? "page" : undefined}
+          >
+            <ChartSpline />
+            {t("All charts", "全部图表")}
+            <span>{charts.length}</span>
+          </a>
           {catalog.map((x) => (
             <a href={"#" + x.id} key={x.id} aria-current={page === x.id ? "page" : undefined}>
               <x.Icon />
@@ -764,9 +786,9 @@ function ShowcaseContent({
           data-page={gallery ? "gallery" : playground ? "playground" : "reading"}
         >
           {item && (
-            <a className="kit-back" href="#components">
+            <a className="kit-back" href={chartItem ? "#charts" : "#components"}>
               <ArrowLeft size={15} />
-              {t("All components", "全部组件")}
+              {chartItem ? t("All charts", "全部图表") : t("All components", "全部组件")}
             </a>
           )}
           <div className="kit-heading">
@@ -774,8 +796,17 @@ function ShowcaseContent({
               <div className="kit-title">
                 <h1>{title}</h1>
                 {gallery && <span>{catalog.length}</span>}
+                {chartPage && <span>{charts.length}</span>}
               </div>
               {gallery && <p>{description}</p>}
+              {chartPage && (
+                <p>
+                  {t(
+                    "Explore the data with touch, a pointer or the arrow keys.",
+                    "轻触、移动指针或使用方向键查看数据，点击图例切换系列。",
+                  )}
+                </p>
+              )}
               {skill && (
                 <p>
                   {t(
@@ -836,6 +867,38 @@ function ShowcaseContent({
               )}
             </div>
           </div>
+          {chartPage && (
+            <div className="kit-analytics">
+              {chartExamples.map(({ item: x, index }) => {
+                const Demo = x.Demo
+                const preview = () => <Demo index={index} zh={zh} />
+                return (
+                  <article key={x.id + index} data-chart={x.id}>
+                    {preview()}
+                    <div className="kit-chart-links">
+                      <a href={"#" + x.id}>{zh ? x.zh : x.title}</a>
+                      <button
+                        className="kit-action"
+                        onClick={() =>
+                          show({
+                            ...x,
+                            Demo: preview,
+                            source: x.source
+                              .replace("index = 0", "index = " + index)
+                              .replace("zh = false", "zh = " + zh),
+                          })
+                        }
+                        aria-label={t("View code for ", "查看代码 ") + x.title}
+                        title={t("View code", "查看代码")}
+                      >
+                        <CodeXml />
+                      </button>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          )}
           {gallery && frosted && !list && !home && (
             <div className="kit-frost-sample">
               <Button
@@ -905,6 +968,32 @@ function ShowcaseContent({
                 <Sparkles size={16} />
                 {t("Use " + item.title + " with AI Skill", "用 AI 技能接入 " + item.title)}
               </a>
+              {chartItem && (
+                <p className="kit-chart-hint">
+                  {item.id === "metric-card" ? (
+                    t(
+                      "Pass a percentage as change and a number array as data for the sparkline.",
+                      "change 是变化百分比，data 为迷你趋势线的数值数组。",
+                    )
+                  ) : (
+                    <>
+                      {t(
+                        "Hover or tap the plot, or focus it and use ← →, Home and End. Escape closes the readout. ",
+                        "在绘图区悬停、点按或聚焦后按方向键，Home 和 End 可跳至首尾，Esc 关闭提示。",
+                      )}
+                      {"series" in item.props
+                        ? t(
+                            "Match each series of values to labels by index. Select a legend item to hide or restore that series.",
+                            "每个系列的 values 与 labels 按索引对应。点击图例可隐藏或恢复系列。",
+                          )
+                        : t(
+                            "Pass non-negative values. Each item accepts a custom color.",
+                            "请传入非负数值，每一项都可通过 color 单独设色。",
+                          )}
+                    </>
+                  )}
+                </p>
+              )}
               <h2>{t("Key properties", "常用属性")}</h2>
               <table className="kit-api">
                 <thead>

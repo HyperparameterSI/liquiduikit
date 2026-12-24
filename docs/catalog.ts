@@ -391,6 +391,55 @@ const entries: [DemoName, icons.LucideIcon, string, string, string][] = [
     "Reserve a responsive box at a fixed width-to-height ratio.",
     "ratio · style",
   ],
+  [
+    "MetricCard",
+    icons.TrendingUp,
+    "指标卡",
+    "Pair a headline value with its percentage change and a compact trend line.",
+    "title · value · change · data · lineColor · finish",
+  ],
+  [
+    "AreaChart",
+    icons.ChartArea,
+    "面积图",
+    "Compare continuous series with translucent fills. Select legend items to isolate a trend.",
+    "title · labels · series · curve · height · showLegend · formatValue · finish",
+  ],
+  [
+    "PieChart",
+    icons.ChartPie,
+    "饼图与环形图",
+    "Show each category’s share of a total. Set innerRadius to zero for a solid pie.",
+    "title · data · innerRadius · centerLabel · height · showLegend · formatValue · finish",
+  ],
+  [
+    "BarChart",
+    icons.ChartColumn,
+    "柱状图",
+    "Compare categories with grouped or stacked bars. Positive and negative values stack separately.",
+    "title · labels · series · stacked · height · showLegend · formatValue · finish",
+  ],
+  [
+    "LineChart",
+    icons.ChartLine,
+    "折线图",
+    "Trace one or more trends using smooth, linear or stepped lines.",
+    "title · labels · series · curve · height · showLegend · formatValue · finish",
+  ],
+  [
+    "RadarChart",
+    icons.Radar,
+    "雷达图",
+    "Compare profiles across three or more dimensions on a common scale.",
+    "title · labels · series · max · height · showLegend · formatValue · finish",
+  ],
+  [
+    "RadialChart",
+    icons.ChartNoAxesCombined,
+    "径向图",
+    "Track progress against a shared goal using concentric rings.",
+    "title · data · max · height · showLegend · formatValue · finish",
+  ],
 ]
 
 function snippet(name: string) {
@@ -434,3 +483,5 @@ export const catalog = entries.map(([name, Icon, zh, description], i) => ({
   scene: sceneNames[(i + Math.floor(i / 9) * 4) % sceneNames.length],
 }))
 export type Entry = (typeof catalog)[number]
+
+export const charts = catalog.filter(({ name }) => name.endsWith("Chart") || name === "MetricCard")

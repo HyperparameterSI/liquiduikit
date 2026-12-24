@@ -23,6 +23,34 @@ unzip -n ${bundle} -d ${folder}`
 }
 
 const tasks: Partial<Record<Entry["name"], [string, string]>> = {
+  MetricCard: [
+    "Show weekly visitors with a percentage change and a sparkline.",
+    "展示本周访客数、环比变化和迷你趋势线。",
+  ],
+  AreaChart: [
+    "Compare mobile and desktop visitors over time with a toggleable legend.",
+    "用面积图对比移动端和桌面端的访问趋势，支持点图例筛选。",
+  ],
+  BarChart: [
+    "Compare monthly new and returning users in grouped bars.",
+    "按月对比新增和回访用户，使用分组柱状图。",
+  ],
+  LineChart: [
+    "Plot the last seven days of signups and purchases.",
+    "用两条折线展示最近七天的注册和购买趋势。",
+  ],
+  PieChart: [
+    "Show the traffic mix by device as a donut with a total.",
+    "用环形图显示各设备的访问占比，在中心显示总量。",
+  ],
+  RadarChart: [
+    "Compare two products on five dimensions with a common maximum of 100.",
+    "用雷达图对比两款产品的五项评分，统一满分为 100。",
+  ],
+  RadialChart: [
+    "Use concentric rings for three daily activity goals.",
+    "用三层径向进度环展示每日活动目标。",
+  ],
   Select: [
     "Add a city picker with Paris, Kyoto and Seattle. Show the selected city and submit it with the form.",
     "做一个城市下拉框，提供巴黎、京都和西雅图。同步显示所选城市，提交表单时带上它的值。",

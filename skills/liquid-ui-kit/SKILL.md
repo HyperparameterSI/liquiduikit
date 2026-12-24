@@ -21,6 +21,10 @@ Search [components.md](references/components.md) for the relevant component head
 - Use `DatePicker` for local YYYY-MM-DD strings and `lang="zh-CN"` for a Chinese calendar. `ColorPicker` emits lowercase #rrggbb as the color changes. Keep preview changes reversible until confirmation.
 - Pick controlled or uncontrolled state per field. Use `value` with `onValueChange`, `checked` with `onCheckedChange` for Switch and Checkbox, `pressed` with `onPressedChange` for Toggle, and `open` with `onOpenChange` for controlled overlays. Label fields and icon-only actions. Give ScrollArea a bounded viewport so its thumb can appear.
 
+## Visualize statistics
+
+Use MetricCard for a headline, percentage change and optional sparkline. AreaChart, BarChart, LineChart and RadarChart take ordered `labels` and `series` of `{ label, values, color? }`. Align every series to the labels, preserve units and clarify missing measurements before charting them. Use `stacked` only for additive bars and a common `max` for comparable radar profiles. PieChart and RadialChart take nonnegative `data` of `{ label, value, color? }`. Use a pie for shares of one total and radial rings for goals. These components already draw a Glass surface. Check narrow screens, legends and the keyboard readout. No chart dependency is needed.
+
 ## Apply and verify the material
 
 Scope `<GlassProvider finish="clear">` or `<GlassProvider finish="frosted">` around related controls, including popup triggers. The provider renders no layout element. Use `Glass` for a custom surface. Button, Glass and ScrollArea also support local finish overrides. Tune blur in CSS pixels (0–60), tint (0–1) and refraction (0–2). Use `refraction={0}` for CSS-only rendering. Check foreground contrast over actual backgrounds and keep the kit's focus and reduced-motion styles.

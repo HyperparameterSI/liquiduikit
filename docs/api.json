@@ -308,5 +308,72 @@
   "AspectRatio": {
     "ratio?": "number",
     "style?": "CSSProperties"
+  },
+  "MetricCard": {
+    "title": "string",
+    "value": "string | number",
+    "change?": "number",
+    "data?": "readonly number[]",
+    "lineColor?": "string",
+    "finish?": "\"clear\" | \"frosted\""
+  },
+  "AreaChart": {
+    "title": "string",
+    "labels": "readonly string[]",
+    "series": "readonly ChartSeries[]",
+    "curve?": "\"step\" | \"smooth\" | \"linear\"",
+    "height?": "number",
+    "showLegend?": "boolean",
+    "formatValue?": "((value: number) => string)",
+    "finish?": "\"clear\" | \"frosted\""
+  },
+  "PieChart": {
+    "title": "string",
+    "data": "readonly ChartSlice[]",
+    "innerRadius?": "number",
+    "centerLabel?": "string",
+    "height?": "number",
+    "showLegend?": "boolean",
+    "formatValue?": "((value: number) => string)",
+    "finish?": "\"clear\" | \"frosted\""
+  },
+  "BarChart": {
+    "title": "string",
+    "labels": "readonly string[]",
+    "series": "readonly ChartSeries[]",
+    "stacked?": "boolean",
+    "height?": "number",
+    "showLegend?": "boolean",
+    "formatValue?": "((value: number) => string)",
+    "finish?": "\"clear\" | \"frosted\""
+  },
+  "LineChart": {
+    "title": "string",
+    "labels": "readonly string[]",
+    "series": "readonly ChartSeries[]",
+    "curve?": "\"step\" | \"smooth\" | \"linear\"",
+    "height?": "number",
+    "showLegend?": "boolean",
+    "formatValue?": "((value: number) => string)",
+    "finish?": "\"clear\" | \"frosted\""
+  },
+  "RadarChart": {
+    "title": "string",
+    "labels": "readonly string[]",
+    "series": "readonly ChartSeries[]",
+    "max?": "number",
+    "height?": "number",
+    "showLegend?": "boolean",
+    "formatValue?": "((value: number) => string)",
+    "finish?": "\"clear\" | \"frosted\""
+  },
+  "RadialChart": {
+    "title": "string",
+    "data": "readonly ChartSlice[]",
+    "max?": "number",
+    "height?": "number",
+    "showLegend?": "boolean",
+    "formatValue?": "((value: number) => string)",
+    "finish?": "\"clear\" | \"frosted\""
   }
 }

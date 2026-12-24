@@ -2010,3 +2010,210 @@ button.lg-button[aria-pressed="true"] {
 .lg-handle:has(:focus) {
   z-index: 1;
 }
+
+/* Statistics. The chart and its readout use the same optical layer as form controls. */
+.lg-chart {
+  --lg-chart-1: light-dark(#336aec, #64ebff);
+  --lg-chart-2: light-dark(#9857e0, #d2adff);
+  --lg-chart-3: light-dark(#ec7141, #ffb58c);
+  --lg-chart-4: light-dark(#009c88, #68ffd3);
+  --lg-chart-5: light-dark(#d64778, #ff95bd);
+  --lg-chart-6: light-dark(#a28a20, #ffec94);
+  --lg-chart-edge: light-dark(#ffffffb3, #ffffffeb);
+  width: 100%;
+  min-width: 0;
+  padding: 19px 20px 16px;
+  border-radius: 24px;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.lg-chart > .lg-lens:not(.lg-frosted) {
+  --lg-fill: var(--lg-chart-fill, light-dark(#ffffff38, #0e224b45));
+}
+.lg-chart-title {
+  font-weight: 610;
+  font-size: 15px;
+  letter-spacing: -0.025em;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+.lg-plot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: 12px;
+  border-radius: 10px;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  outline-offset: 3px;
+}
+.lg-plot:focus-visible,
+.lg-legend button:focus-visible {
+  outline: 2px solid var(--lg-focus, currentColor);
+}
+.lg-plot text {
+  font-weight: 500;
+  font-size: 11px;
+  font-family: inherit;
+  fill: currentColor;
+  opacity: 0.86;
+  letter-spacing: 0;
+}
+.lg-plot .lg-ring-value {
+  font-weight: 660;
+  letter-spacing: -0.04em;
+  opacity: 1;
+}
+.lg-grid-line,
+.lg-chart-guide {
+  stroke: currentColor;
+  stroke-opacity: 0.18;
+}
+.lg-chart-guide {
+  stroke-opacity: 0.6;
+}
+.lg-chart-stroke {
+  fill: none;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lg-chart-series rect {
+  transition: opacity 0.18s;
+}
+.lg-chart .lg-chart-tip {
+  position: absolute;
+  pointer-events: none;
+  top: 6px;
+  width: max-content;
+  max-width: 94%;
+  --lg-fill: light-dark(#f4f8ffde, #0a1d43db);
+  padding: 10px 13px;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.lg-chart-tip > .lg-frosted {
+  --lg-frost-base: light-dark(#f6f8ffeb, #1e2b46eb);
+}
+.lg-chart-tip > span:not(.lg-lens),
+.lg-legend > :is(button, span) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lg-chart-tip b {
+  margin-left: auto;
+  padding-left: 9px;
+}
+.lg-chart-tip i,
+.lg-legend i {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 1px #ffffff94,
+    0 1px 3px #10183a26;
+}
+.lg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  justify-content: center;
+  font-size: 12px;
+}
+.lg-legend > :is(button, span) {
+  max-width: 100%;
+  min-height: 27px;
+  padding: 3px 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-shadow: inherit;
+  font: inherit;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.lg-legend button:enabled {
+  cursor: pointer;
+}
+.lg-legend button:enabled:hover {
+  background-color: #ffffff26;
+}
+.lg-legend button[aria-pressed="false"] {
+  opacity: 0.56;
+  text-decoration: line-through;
+}
+.lg-metric-data {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7px;
+}
+.lg-metric-data > div {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  min-width: 0;
+  gap: 6px;
+}
+.lg-metric-data strong {
+  font-size: clamp(24px, 11cqw, 36px);
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+.lg-metric-data span {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 9px;
+  box-shadow: inset 0 0 0 1px #ffffff3b;
+  background: #ffffff24;
+}
+.lg-metric-data [data-trend="1"] {
+  background: light-dark(#0bb88e24, #07443970);
+  color: light-dark(#00664c, #9affd6);
+}
+.lg-metric-data [data-trend="-1"] {
+  background: light-dark(#ef5c6724, #561b375e);
+  color: light-dark(#a91b45, #ffcfdb);
+}
+.lg-metric-data svg {
+  flex: none;
+  width: 42%;
+  max-width: 170px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lg-chart-series,
+  .lg-metric-data svg {
+    animation: lg-chart-appear 0.56s cubic-bezier(0.23, 0.85, 0.27, 1) both;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  .lg-chart-tip {
+    animation: lg-chart-appear 0.17s ease-out;
+  }
+}
+@keyframes lg-chart-appear {
+  from {
+    scale: 0.97;
+    opacity: 0;
+  }
+}
+@media (forced-colors: active) {
+  .lg-chart-series :is(path, polygon, rect, circle),
+  .lg-chart-stroke {
+    stroke: CanvasText;
+  }
+  .lg-legend i,
+  .lg-chart-tip i {
+    border: 1px solid CanvasText;
+  }
+}

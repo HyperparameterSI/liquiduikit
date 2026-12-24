@@ -1,6 +1,6 @@
 # Liquid UI
 
-面向 React 18.2 和 19 的液态玻璃控件。56 个组件、一个共享的 GlassProvider 和可独立使用的 Lens。TypeScript、ESM 和一份 CSS。运行时只需要 React 与 React DOM。
+面向 React 18.2 和 19 的液态玻璃控件。63 个组件、一个共享的 GlassProvider 和可独立使用的 Lens。TypeScript、ESM 和一份 CSS。运行时只需要 React 与 React DOM。
 
 ## 预览和安装
 
@@ -58,6 +58,34 @@ export function SoundControls() {
 ```
 
 可以给原生输入控件传递 name、required、disabled 等属性。状态接口使用 value / defaultValue / onValueChange，布尔选择控件使用 checked / defaultChecked / onCheckedChange。Toggle 通过 pressed 管理。对话框通过 open 和 onOpenChange 管理。所有示例在 [demos.tsx](docs/demos.tsx)，可复制片段中含图标时请另装 lucide-react。
+
+## 图表与指标
+
+在 `/kit#charts` 或 `/kit/frosted#charts` 打开交互示例。图表使用原生 SVG 和组件库的 Glass，随父容器宽度调整，不需要额外的图表依赖。
+
+```tsx
+import { AreaChart, GlassProvider, MetricCard } from "@liquiduikit/react"
+
+export function Visits() {
+  return (
+    <GlassProvider finish="frosted">
+      <MetricCard title="访客" value="1,432" change={9.6} data={[60, 72, 70, 98]} />
+      <AreaChart
+        title="访问趋势"
+        labels={["周一", "周二", "周三", "周四"]}
+        series={[
+          { label: "移动端", values: [60, 72, 70, 98] },
+          { label: "桌面端", values: [42, 35, 51, 66] },
+        ]}
+      />
+    </GlassProvider>
+  )
+}
+```
+
+- AreaChart、LineChart、BarChart 和 RadarChart 接受 labels 与 series。每组传入 label、与横轴逐项对应的 values 和可选的 color。每个标签都应有有效的数值，缺项按 0 绘制。面积和折线可设置 curve 为 smooth、linear 或 step。柱状图用 stacked 开启正负分开堆叠。雷达图至少需要三个维度，max 指定上限。
+- PieChart 与 RadialChart 使用 data，每项含 label、非负 value 和可选的 color。内径比例 innerRadius 设为 0 可显示实心饼图。径向图按共同目标 max 计算进度，默认值为 100。
+- 点按或悬停查看数值，聚焦后可用方向键、Home、End 和 Escape 操作。点击系列图例切换显示。通过 formatValue 自定义读数，height 调整绘图区高度，emptyText 指定空状态。可在图表上设置 --lg-chart-1 至 --lg-chart-6 配色。
 
 ## 轻磨砂主题
 

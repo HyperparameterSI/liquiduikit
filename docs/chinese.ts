@@ -1,6 +1,13 @@
 import type { Entry } from "./catalog"
 
 export const chinese: Record<Entry["name"], string> = {
+  MetricCard: "将当前值、百分比变化与迷你趋势线放在同一张玻璃卡片内。",
+  AreaChart: "用渐变填充表现趋势。点图例可以隐藏一组数据，再点一次恢复。",
+  BarChart: "并排对比多组数据，或开启 stacked 堆叠显示。正值与负值分别累加。",
+  LineChart: "展示多组数据随时间的变化。curve 支持平滑、直线和阶梯三种连接方式。",
+  PieChart: "展示各分类的占比。innerRadius 控制环形图的内径比例，设为 0 即可切换为实心饼图。",
+  RadarChart: "在同一量程上比较至少三个维度，用 max 指定量程上限。",
+  RadialChart: "用多层圆弧对比各项目标的完成情况，max 默认为 100。",
   Button: "用于触发操作，提供四种样式、按压反馈和加载状态。",
   Switch: "点击或拖动滑块切换开关。可以用空格键操作，也可以放进表单提交。",
   Slider: "拖动手柄或按方向键调整数值，用 step 控制步长。",
