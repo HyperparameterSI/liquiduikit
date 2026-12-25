@@ -1,40 +1,42 @@
 # Liquid UI
 
-面向 React 18.2 和 19 的液态玻璃控件。65 个组件、一个共享的 GlassProvider 和可独立使用的 Lens。TypeScript、ESM 和一份 CSS。运行时只需要 React 与 React DOM。
+**English** · [简体中文](./README.zh-CN.md)
 
-## 预览和安装
+Liquid UI is a collection of 65 liquid glass components for React 18.2 and 19. Use `GlassProvider` to share settings across components or add a standalone `Lens` to your own surfaces. The library ships as ES modules with TypeScript declarations and a single stylesheet. React and React DOM are its only runtime dependencies.
 
-在本仓库运行以下命令。建议使用 Node 22.12+ 和 pnpm 10。
+## Preview and installation
+
+To run the showcase locally, use Node.js 22.12+ and pnpm 10. Run these commands from the repository root.
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-在预览页通过 Installation 下载压缩包，也可以运行 `pnpm archive`，得到 `public/liquiduikit-react-0.1.0.tgz`。在已有的 React 项目中安装该文件。以下命令假设压缩包已放在目标项目根目录。
+Download the package from **Installation** in the showcase, or run `pnpm archive` to create `public/liquiduikit-react-0.1.0.tgz`. Copy the archive to the root of your React project and install it there.
 
 ```sh
 pnpm add ./liquiduikit-react-0.1.0.tgz
 ```
 
-全局引入一次样式。框架入口见下表。
+Import the stylesheet once at your application's entry point.
 
 ```tsx
 import "@liquiduikit/react/styles.css"
 ```
 
-| 项目 | 推荐入口 | 注意事项 |
+| Framework | Recommended entry point | Notes |
 | --- | --- | --- |
-| Next.js App Router | app/layout.tsx | 交互示例放在客户端组件中。[可运行示例](examples/next/app/page.jsx) |
-| Vite React | src/main.tsx | 直接引入 CSS。本仓库展示页基于 Vite。 |
-| TanStack Start | src/routes/__root.tsx | 直接引入 CSS 或导入 styles.css?url 并放入 head 的 links。liquidui 的 /kit 路由使用已打包的库。 |
-| React Router | app/root.tsx | 使用框架模式时在根模块加载样式。 |
-| Laravel | resources/js/app.tsx | 使用 Vite 和 Inertia React 适配器。 |
-| Astro | src/pages/index.astro | 先启用 @astrojs/react，在交互组件上使用 client:load。 |
+| Next.js App Router | `app/layout.tsx` | Put interactive examples in a Client Component. See the [working example](examples/next/app/page.jsx). |
+| Vite React | `src/main.tsx` | Import the stylesheet directly. The showcase in this repository uses Vite. |
+| TanStack Start | `src/routes/__root.tsx` | Import the stylesheet directly, or import `@liquiduikit/react/styles.css?url` and add the URL to `head`'s `links` array. The `/kit` route in `liquidui` uses the packaged library. |
+| React Router | `app/root.tsx` | In Framework Mode, load the stylesheet in the root module. |
+| Laravel | `resources/js/app.tsx` | Use Vite and the Inertia React adapter. |
+| Astro | `src/pages/index.astro` | Enable `@astrojs/react` and add `client:load` to interactive components. |
 
-## 用法
+## Usage
 
-把下面的控件放在有纹理的背景上，并根据背景设置前景色。示例默认使用白色文字。玻璃组件可以在没有 Provider 的情况下独立使用。
+Place the controls over a textured background and choose a foreground color with enough contrast. This example uses white text. You can also use any glass component without a `GlassProvider`.
 
 ```tsx
 "use client"
@@ -48,20 +50,26 @@ export function SoundControls() {
   return (
     <GlassProvider blur={4} tint={0.12} refraction={1}>
       <div style={{ display: "flex", alignItems: "center", gap: 16, color: "white" }}>
-        <Switch aria-label="声音" checked={enabled} onCheckedChange={setEnabled} />
-        <Slider aria-label="音量" value={volume} onValueChange={setVolume} disabled={!enabled} />
-        <Button onClick={() => setVolume(60)}>重置音量</Button>
+        <Switch aria-label="Sound" checked={enabled} onCheckedChange={setEnabled} />
+        <Slider aria-label="Volume" value={volume} onValueChange={setVolume} disabled={!enabled} />
+        <Button onClick={() => setVolume(60)}>Reset volume</Button>
       </div>
     </GlassProvider>
   )
 }
 ```
 
-可以给原生输入控件传递 name、required、disabled 等属性。状态接口使用 value / defaultValue / onValueChange，布尔选择控件使用 checked / defaultChecked / onCheckedChange。Toggle 通过 pressed 管理。对话框通过 open 和 onOpenChange 管理。所有示例在 [demos.tsx](docs/demos.tsx)，可复制片段中含图标时请另装 lucide-react。
+Native inputs accept standard attributes such as `name`, `required`, and `disabled`.
 
-## 图表与指标
+- For values, use `value`, `defaultValue`, and `onValueChange`.
+- For checked states, use `checked`, `defaultChecked`, and `onCheckedChange`.
+- Control `Toggle` with `pressed` and dialogs with `open` and `onOpenChange`.
 
-在 `/kit#charts` 或 `/kit/frosted#charts` 打开交互示例。图表使用原生 SVG 和组件库的 Glass，随父容器宽度调整，不需要额外的图表依赖。
+Browse all examples in [demos.tsx](docs/demos.tsx). If you copy an example that uses icons, install `lucide-react` separately.
+
+## Charts and metrics
+
+Try the interactive charts in [Clear](https://liquiduikit.com/kit#charts) or [Frosted](https://liquiduikit.com/kit/frosted#charts). Charts use native SVG and the library's `Glass` component. They adapt to the width of their container and require no additional charting library.
 
 ```tsx
 import { AreaChart, GlassProvider, MetricCard } from "@liquiduikit/react"
@@ -69,13 +77,13 @@ import { AreaChart, GlassProvider, MetricCard } from "@liquiduikit/react"
 export function Visits() {
   return (
     <GlassProvider finish="frosted">
-      <MetricCard title="访客" value="1,432" change={9.6} data={[60, 72, 70, 98]} />
+      <MetricCard title="Visitors" value="1,432" change={9.6} data={[60, 72, 70, 98]} />
       <AreaChart
-        title="访问趋势"
-        labels={["周一", "周二", "周三", "周四"]}
+        title="Visits over time"
+        labels={["Mon", "Tue", "Wed", "Thu"]}
         series={[
-          { label: "移动端", values: [60, 72, 70, 98] },
-          { label: "桌面端", values: [42, 35, 51, 66] },
+          { label: "Mobile", values: [60, 72, 70, 98] },
+          { label: "Desktop", values: [42, 35, 51, 66] },
         ]}
       />
     </GlassProvider>
@@ -83,13 +91,19 @@ export function Visits() {
 }
 ```
 
-- AreaChart、LineChart、BarChart 和 RadarChart 接受 labels 与 series。每组传入 label、与横轴逐项对应的 values 和可选的 color。每个标签都应有有效的数值，缺项按 0 绘制。面积和折线可设置 curve 为 smooth、linear 或 step。柱状图用 stacked 开启正负分开堆叠。雷达图至少需要三个维度，max 指定上限。
-- PieChart 与 RadialChart 使用 data，每项含 label、非负 value 和可选的 color。内径比例 innerRadius 设为 0 可显示实心饼图。径向图按共同目标 max 计算进度，默认值为 100。
-- 点按或悬停查看数值，聚焦后可用方向键、Home、End 和 Escape 操作。点击系列图例切换显示。通过 formatValue 自定义读数，height 调整绘图区高度，emptyText 指定空状态。可在图表上设置 --lg-chart-1 至 --lg-chart-6 配色。
+`AreaChart`, `LineChart`, `BarChart`, and `RadarChart` accept `labels` and `series`. Each series has a `label`, an array of `values` in label order, and an optional `color`. Supply one number per label. Missing values render as zero.
 
-## 音视频播放
+- For area and line charts, set `curve` to `smooth`, `linear`, or `step`.
+- For bar charts, enable `stacked` to stack positive and negative values separately.
+- For radar charts, supply at least three axes and use `max` to set the upper bound.
 
-在 [音视频展示页](https://liquiduikit.com/kit#media) 切换通透和轻磨砂，或点文件夹试播本地文件。
+`PieChart` and `RadialChart` accept a `data` array. Each item has a `label`, a nonnegative `value`, and an optional `color`. Set `innerRadius={0}` for a solid pie. Radial charts measure progress against a shared `max` of 100 by default.
+
+Tap or hover to inspect values. With the chart focused, use the arrow keys, Home, End, and Escape. Select a series in the legend to show or hide it. Use `formatValue` to format readings, `height` to size the plot, and `emptyText` to set the empty state. Override `--lg-chart-1` through `--lg-chart-6` on the chart to customize its palette.
+
+## Audio and video players
+
+Open the [media showcase](https://liquiduikit.com/kit#media) to switch between Clear and Frosted or select the folder icon to play a local file.
 
 ```tsx
 import { AudioPlayer, VideoPlayer } from "@liquiduikit/react"
@@ -98,22 +112,26 @@ import "@liquiduikit/react/styles.css"
 export function Players() {
   return (
     <>
-      <VideoPlayer lang="zh-CN" title="日落" src="/film.mp4" poster="/sunset.webp">
-        <track kind="captions" src="/film.vtt" srcLang="zh" label="中文" />
+      <VideoPlayer lang="en" title="Sunset" src="/film.mp4" poster="/sunset.webp">
+        <track kind="captions" src="/film.vtt" srcLang="en" label="English" />
       </VideoPlayer>
-      <AudioPlayer lang="zh-CN" title="余晖" artist="演奏者" src="/track.m4a" cover="/cover.webp" finish="frosted" />
+      <AudioPlayer lang="en" title="Afterglow" artist="Artist" src="/track.m4a" cover="/cover.webp" finish="frosted" />
     </>
   )
 }
 ```
 
-- 将示例路径换成项目里的媒体资源。两个组件默认只预载元数据，支持原生媒体事件。ref 分别指向 HTMLVideoElement 和 HTMLAudioElement，className 和 style 用于播放器外框。
-- 视频默认行内播放，支持 WebVTT 字幕和浏览器提供的全屏模式。音频可选传入等间隔、归一化到 0 到 1 的振幅数组 waveform，省略时显示普通进度条。
-- 拖动进度条或聚焦后按左右方向键，每次跳转 5 秒。音频另有前后跳转 10 秒和单曲循环。实际解码、自动播放、音量调整和全屏能力取决于浏览器与设备。
+Replace the example paths with your own media files. Both players preload only metadata by default and support native media events. The `ref` points to the underlying `HTMLVideoElement` or `HTMLAudioElement`. Use `className` and `style` on the player wrapper.
 
-## 轻磨砂主题
+- Video plays inline by default and supports WebVTT captions and browser fullscreen controls.
+- For audio, pass evenly spaced amplitude samples normalized to the range 0–1 as `waveform`. Omit it for a standard progress bar.
+- Drag the seek bar, or focus it and press the left or right arrow key to seek five seconds at a time. The audio player also supports ten-second skips in either direction and single-track looping.
 
-在展示页点击「轻磨砂」，或通过 `?finish=frosted` 直接预览。默认使用原有的通透玻璃。磨砂款给表面加上细颗粒、柔和的内阴影和雾面反光，玻璃按钮还带有随指针移动的蓝紫色光。
+Decoding, autoplay, volume control, and fullscreen support depend on the browser and device.
+
+## Frosted glass
+
+Choose **Frosted** in the showcase or append `?finish=frosted` to the preview URL. The default finish is **Clear**. Frosted adds fine grain, soft inner shadows, and diffuse reflections. A blue-violet highlight follows the pointer across glass buttons.
 
 ```tsx
 import { Button, GlassProvider, Select } from "@liquiduikit/react"
@@ -123,43 +141,50 @@ export function Example() {
   return (
     <GlassProvider finish="frosted">
       <Button>Download</Button>
-      <Select aria-label="城市"><option>Paris</option><option>Kyoto</option></Select>
+      <Select aria-label="City"><option>Paris</option><option>Kyoto</option></Select>
       <Button finish="clear">Preview</Button>
     </GlassProvider>
   )
 }
 ```
 
-单个 Button、Glass、ScrollArea 也可以直接传 `finish="frosted"`。默认磨砂模糊为 18px，折射为 0.45。通过 CSS 的 `color-scheme` 适配明暗底色，可用 `--lg-frost-ink` 覆盖文字颜色。严格 CSP 下或需要光滑表面时，可设 `--lg-grain: none` 关闭内嵌噪点纹理。
+You can also set `finish="frosted"` directly on a `Button`, `Glass`, or `ScrollArea`. The frosted finish defaults to 18px of blur and 0.45 refraction. It follows the CSS `color-scheme` for light and dark backgrounds. Override `--lg-frost-ink` to change the text color. Set `--lg-grain: none` to disable the embedded noise texture for a smoother surface or a strict Content Security Policy (CSP).
 
-## 材质与兼容性
+## Glass settings and browser support
 
-| 选项 | 范围 | 用途 |
+| Prop | Values | Effect |
 | --- | --- | --- |
-| finish | clear / frosted | 通透玻璃或轻磨砂 |
-| blur | 0–60 | 背景模糊像素，低值适合透镜 |
-| tint | 0–1 | 额外的白色着色强度 |
-| refraction | 0–2 | 边缘折射强度，设为 0 关闭位移图 |
-| highlight | 布尔值 | 在指针移动时更新反光 |
-| radius | 数值或 CSS 长度 | Glass 独有的圆角配置 |
+| `finish` | `clear` or `frosted` | Selects the glass finish. |
+| `blur` | 0–60 | Sets the backdrop blur in pixels. Low values work well for lenses. |
+| `tint` | 0–1 | Controls the intensity of the white tint. |
+| `refraction` | 0–2 | Controls edge refraction. Set to 0 to disable the displacement map. |
+| `highlight` | Boolean | Updates reflections as the pointer moves. |
+| `radius` | Number or CSS length | Sets the corner radius on `Glass` only. |
 
-全局可以覆盖 `--lg-accent`、`--lg-focus`、`--lg-switch`、`--lg-blur`、`--lg-tint` 等变量。可用 Glass 包裹自定义内容，或在具有 lg-surface 类名及圆角的元素内插入 Lens。正文和表单始终保留原生 DOM。
+Override CSS variables such as `--lg-accent`, `--lg-focus`, `--lg-switch`, `--lg-blur`, and `--lg-tint` globally. For custom surfaces, wrap content in `Glass` or place a `Lens` inside a rounded element with the `lg-surface` class. Text and form controls remain native DOM elements.
 
-- Chromium 通过 Canvas 生成并缓存圆角边缘的位移图，使用 SVG 背景滤镜。仅在进入可视区域附近时创建。严格 CSP 下如果禁止 data: 图片，可设置 refraction={0}。
-- Safari 和 Firefox 使用 CSS 背景模糊、饱和度、边缘高光与阴影。减少动效、减少透明度和高对比度偏好有各自的 CSS 规则。背景亮度不会自动采样，请在真实内容上检查可读性。
-- Select 单选下拉菜单使用与输入框相同的玻璃材质，支持方向键、首字母定位、回车确认和 Escape 取消。保留原生 option、optgroup、表单提交和重置。可通过 `--lg-select-fill` 和 `--lg-select-text` 调整菜单底色和文字颜色。
-- Combobox 与 Select 共用玻璃菜单，可输入任意文本，按方向键和回车选取候选项，或按 Escape 保留输入。用 `toggleLabel` 设置展开按钮的无障碍名称。
-- DatePicker 使用玻璃日历，点击标题可选择月份和年份。方向键移动日期，Page Up / Page Down 翻月，按住 Shift 可翻年，Enter 确认，Escape 取消。日期值为 `YYYY-MM-DD`，支持 `min`、`max`、`step`、`required` 和表单重置。设置 `lang="zh-CN"` 显示中文日历，可用 `--lg-date-fill` 和 `--lg-date-text` 调整颜色。
-- ColorPicker 使用玻璃面板。拖动色板、调整色相，或输入 HEX 和 RGB 色值。方向键微调，按住 Shift 加大步长。选择时实时触发 `onValueChange`，返回小写的 `#rrggbb`。按 Escape 恢复原色，按回车或点对勾确认。在支持 EyeDropper 的安全上下文中可用吸管取色。传入 `swatches` 自定义预设色，传空数组隐藏预设。用 `--lg-color-fill` 和 `--lg-color-text` 调整面板底色与文字颜色。
-- ScrollArea 在内容溢出时显示可拖动的玻璃滑块，支持横向和纵向滚动。用 `style` 设置面板尺寸，`ref` 和 `onScroll` 指向内部滚动容器。可用 `--lg-scroll-fill` 调整滑块底色。启用系统强制配色时使用原生滚动条。
-- Select 多选或多行列表保留浏览器原生控件。对话框依赖现代浏览器的 HTMLDialogElement。
+### Rendering and accessibility
 
-## 开发与验证
+- **Chromium** uses an SVG backdrop filter. As a surface approaches the viewport, the library generates a displacement map for its rounded edges with Canvas and caches it. If your CSP blocks `data:` images, set `refraction={0}`.
+- **Safari and Firefox** use CSS backdrop blur, saturation, edge highlights, and shadows.
+- The stylesheet respects preferences for reduced motion, reduced transparency, and high contrast. Check readability against your actual content because the library does not sample background brightness.
 
-- `pnpm build` 构建 dist/、公开安装包、类型文档和 site-dist/。
-- `pnpm test` 核对公开 API、服务端渲染、所有示例的独立编译，并运行 Playwright 交互测试。默认使用系统 Chrome，设置 CHROME_CHANNEL 可切换。
-- `pnpm archive && pnpm --dir examples/next install && pnpm --dir examples/next build` 验证 Next.js 的应用路由。修改同一版本的安装包后，使用下方命令让 pnpm 刷新压缩包校验值。
-- 修改组件和示例的源文件后，可按下列步骤更新相邻网站的 /kit 页面。网站只依赖自身 public 下的安装包，构建时无需检出本仓库。
+### Forms and scrolling
+
+- **Select** uses the same glass finish for the field and its single-select dropdown. Navigate with the arrow keys, type to jump to an option, press Enter to confirm, or press Escape to cancel. Native `option` and `optgroup` elements, form submission, and reset are preserved. Adjust the menu with `--lg-select-fill` and `--lg-select-text`. Multiple selections and multi-row lists use the browser's native control.
+- **Combobox** shares the glass menu with `Select` and accepts free text. Use the arrow keys and Enter to pick a suggestion, or press Escape to keep what you typed. Set `toggleLabel` to give the menu button an accessible name.
+- **DatePicker** opens a glass calendar. Select the heading to choose a month and year. Use the arrow keys to move between dates, Page Up or Page Down to change months, and Shift with either key to change years. Press Enter to confirm or Escape to cancel. Dates use `YYYY-MM-DD`. The picker supports `min`, `max`, `step`, `required`, and form reset. Set `lang="zh-CN"` for a Chinese calendar and customize colors with `--lg-date-fill` and `--lg-date-text`.
+- **ColorPicker** opens a glass panel. Drag across the color field, adjust the hue, or enter HEX or RGB values. Use the arrow keys for fine adjustments and hold Shift for larger steps. `onValueChange` returns a lowercase `#rrggbb` value as you adjust the color. Press Escape to restore the original color, or press Enter or select the checkmark to confirm. The eyedropper is available in secure contexts where the browser supports `EyeDropper`. Pass custom presets via `swatches` or an empty array to hide them. Use `--lg-color-fill` and `--lg-color-text` to style the panel.
+- **ScrollArea** shows draggable glass thumbs when content overflows horizontally or vertically. Set the panel dimensions with `style`. Both `ref` and `onScroll` target the inner scroll container. Customize the thumb with `--lg-scroll-fill`. In forced colors mode, the browser uses native scrollbars.
+- **Dialogs** require a modern browser with `HTMLDialogElement` support.
+
+## Development and testing
+
+- `pnpm build` builds `dist/`, the distributable archive, the API reference, and `site-dist/`.
+- `pnpm test` checks the public API, server rendering, and standalone compilation of every example, then runs the Playwright interaction tests. It uses the system installation of Chrome by default. Set `CHROME_CHANNEL` to switch channels.
+- `pnpm archive && pnpm --dir examples/next install && pnpm --dir examples/next build` verifies the Next.js App Router example. If you rebuild the archive without changing its version, use the `pnpm add` command below to refresh its integrity hash.
+
+After editing components or examples, run the following commands to update the `/kit` page in the neighboring `liquidui` project. The site uses the archive in its own `public/` directory and can build independently of this repository.
 
 ```sh
 pnpm archive
@@ -169,4 +194,4 @@ pnpm --dir ../liquidui add ./public/liquiduikit-react-0.1.0.tgz
 pnpm --dir ../liquidui build
 ```
 
-[设计调研与 100 个参考项目](REFERENCES.md) · [背景图与生成提示词](ARTWORK.md) · [MIT](LICENSE)
+[Design research and 100 reference projects](REFERENCES.md) · [Background artwork and generation prompts](ARTWORK.md) · [MIT license](LICENSE)
